@@ -1,0 +1,33 @@
+name: Moon Phase Status
+description: Preview or update a personal moon status on Ubuntu 24.04 with Lua 5.4 and curl 8.3+
+inputs:
+  platform:
+    description: github or slack
+    required: true
+  apply:
+    description: Set to true to allow eligible status updates
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Sync moon status
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        PLATFORM: ${{ inputs.platform }}
+        APPLY: ${{ inputs.apply }}
+      run: |
+        set -eu
+        case "$PLATFORM" in
+          github|slack) ;;
+          *) echo 'Invalid platform' >&2; exit 2 ;;
+        esac
+        set -- sync "$PLATFORM"
+        case "$APPLY" in
+          false) ;;
+          true) set -- "$@" --apply ;;
+          *) echo 'Invalid apply' >&2; exit 2 ;;
+        esac
+        cd -- "$ACTION_DIR"
+        exec lua5.4 -E moon.lua "$@"

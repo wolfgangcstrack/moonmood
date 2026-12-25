@@ -1,0 +1,79 @@
+# Moon Phase Status
+
+🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘
+
+Show the current lunar phase in your terminal, or use its emoji as your
+personal GitHub or Slack status. The calculator works offline with Lua 5.4
+or 5.5. It estimates the Moon's position relative to the Sun and divides
+the orbit into eight equal angles. Each icon lasts several days.
+
+```sh
+lua5.4 -E moon.lua
+lua5.4 -E moon.lua --at 1700000000
+```
+
+`--at` takes integer Unix seconds. For the math and reference data, see
+[Accuracy](docs/accuracy.md). To reuse just the calculator, copy
+`src/moon_phase.lua` into your Lua module path:
+
+```lua
+local phase = require("moon_phase").at(os.time())
+print(phase.id, phase.degrees, phase.name, phase.emoji)
+```
+
+IDs start at zero for new moon and follow the icons above. `degrees` is
+the difference in ecliptic longitude, wrapped to `[0, 360)`.
+
+## Profile updates
+
+Live account verification is pending. GitHub's minimum token permissions
+and Slack's handling of a blank status message still need testing.
+The [deployment guide](docs/deployment.md) covers the composite action
+and the [private workflow example](examples/private-workflow.yml).
+The example starts with manual previews. CI uses synthetic profiles.
+
+Sync requires a POSIX shell, curl 8.3+ and a platform-specific `MOON_TOKEN`
+in the process environment. Use a trusted checkout and inject one secret
+at a time from a secret manager. Keep tokens out of arguments and files.
+Each preview contacts the selected service and reads your current status.
+
+```sh
+# With the GitHub credential only:
+lua5.4 -E moon.lua sync github
+
+# With the Slack user credential only:
+lua5.4 -E moon.lua sync slack
+```
+
+Append `--apply` to authorize an update. Sync always uses the current
+time. The profile gets only the emoji. The CLI reports:
+
+- `would_update`: a preview found an empty status or an old moon.
+- `unchanged`: the right moon is already there.
+- `protected`: the status has text, another emoji, an expiration, a GitHub
+  organization restriction or limited availability. This covers typical
+  meeting and calendar statuses.
+- `changed`: the second read found a different status, so the write was skipped.
+- `updated`: the service returned the expected moon.
+
+A permanent, text-free moon you set yourself looks exactly like one set by
+this tool. An edit after the second read can still be overwritten. To keep
+a manual moon, pause the corresponding workflow job and cancel active runs
+before editing. Clearing a status makes it eligible again.
+
+Exit code 0 means success or a deliberate skip, 2 means invalid arguments
+or missing/malformed credentials, and 1 means an operational failure.
+After `write_unverified`, check your profile and preview again before
+retrying. If Slack rejects empty text, leave that job disabled.
+For a suspected credential leak, stop the job and revoke the token.
+
+## Offline checks
+
+```sh
+lua5.4 -E tests/run.lua
+lua5.4 -E tests/run.lua tests/test_sync.lua
+bash tests/test_action.sh
+```
+
+The transport uses [dkjson](vendor/dkjson.lua) for JSON. No credentials
+are needed for the test suite.

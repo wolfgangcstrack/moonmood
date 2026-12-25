@@ -1,0 +1,45 @@
+name: Personal moon status
+'on':
+  workflow_dispatch:
+permissions: {}
+jobs:
+  github:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: moon-status-github
+      cancel-in-progress: false
+    steps:
+      - name: Install Lua and check curl
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+          version=$(curl --disable --version | awk 'NR == 1 {print $2}')
+          dpkg --compare-versions "$version" ge 8.3.0
+      - uses: REPLACE-OWNER/moon-phase-status@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA
+        with:
+          platform: github
+          apply: 'false'
+        env:
+          MOON_TOKEN: ${{ secrets.MOON_GITHUB_TOKEN }}
+  slack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: moon-status-slack
+      cancel-in-progress: false
+    steps:
+      - name: Install Lua and check curl
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+          version=$(curl --disable --version | awk 'NR == 1 {print $2}')
+          dpkg --compare-versions "$version" ge 8.3.0
+      - uses: REPLACE-OWNER/moon-phase-status@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA
+        with:
+          platform: slack
+          apply: 'false'
+        env:
+          MOON_TOKEN: ${{ secrets.SLACK_USER_TOKEN }}
