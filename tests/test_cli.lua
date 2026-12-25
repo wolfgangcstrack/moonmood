@@ -1,0 +1,44 @@
+return function(root)
+  local function quote(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
+  local first = 0
+  while arg[first - 1] do first = first - 1 end
+  local cmd = quote(arg[first]) .. " -E " .. quote(root .. "tests/cli_driver.lua")
+  local function check(scenario, args, exit, expected, token)
+    local p = assert(io.popen("MOON_TOKEN=" .. quote(token or "synthetic") .. " " ..
+      cmd .. " " .. scenario .. " " .. quote(root .. "moon.lua") .. " " .. args .. " 2>&1"))
+    local output = p:read("a")
+    local _, why, code = p:close()
+    assert(why == "exit" and code == exit, scenario .. ": exit " .. code)
+    assert(not output:find("synthetic") and not output:find("private detail"))
+    assert(output == expected .. "\n", scenario .. ": unexpected CLI output")
+  end
+  local moon = require("moon_phase")
+  local phase = moon.at(1700000000)
+  check("offline", "", 0, phase.emoji .. " " .. phase.name, "")
+  local past = moon.at(-1)
+  check("offline", "--at -1", 0, past.emoji .. " " .. past.name, "")
+  for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
+      "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
+    check("invalid", args, 2, "Usage: moon.lua [--at UNIX_SECONDS | sync (github|slack) [--apply]]")
+  end
+  for _, token in ipairs({"", "synthetic\nheader", " "}) do
+    check("invalid", "sync github", 2, "github invalid_token", token)
+  end
+  local read = "github_read\n"
+  local write = read .. read .. "github_write\n"
+  local prefix = "github " .. phase.emoji .. " "
+  local apply = "sync github --apply"
+  check("empty", "sync github", 0, read .. prefix .. "would_update")
+  check("empty", apply, 0, write .. prefix .. "updated")
+  check("old", apply, 0, write .. prefix .. "updated")
+  check("same", apply, 0, read .. prefix .. "unchanged")
+  check("protected", apply, 0, read .. prefix .. "protected")
+  check("changed", apply, 0, read .. read .. prefix .. "changed")
+  check("failed", apply, 1, read .. prefix .. "read_failed")
+  check("exception", apply, 1, read .. "operation_failed")
+  check("ambiguous", apply, 1, write .. prefix .. "write_unverified")
+  check("empty", "sync slack", 0, "slack_read\nslack " .. phase.emoji .. " would_update")
+  local slack = "slack_read\nslack_read\nslack_write\nslack " .. phase.emoji .. " "
+  check("empty", "sync slack --apply", 0, slack .. "updated")
+  check("reject", "sync slack --apply", 1, slack .. "blank_text_rejected")
+end
