@@ -9,8 +9,13 @@ the orbit into eight equal angles. Each icon lasts several days.
 
 ```sh
 lua5.4 -E moon.lua
+lua5.4 -E moon.lua --emoji
+lua5.4 -E moon.lua --text
 lua5.4 -E moon.lua --at 1700000000
 ```
+
+By default the CLI prints both the emoji and phase name. Use `--emoji`
+or `--text` to print just one. Either flag works with `--at`.
 
 `--at` takes integer Unix seconds. For the math and reference data, see
 [Accuracy](docs/accuracy.md). To reuse just the calculator, copy

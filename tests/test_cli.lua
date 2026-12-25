@@ -15,11 +15,17 @@ return function(root)
   local moon = require("moon_phase")
   local phase = moon.at(1700000000)
   check("offline", "", 0, phase.emoji .. " " .. phase.name, "")
+  check("offline", "--emoji", 0, phase.emoji, "")
+  check("offline", "--text", 0, phase.name, "")
   local past = moon.at(-1)
   check("offline", "--at -1", 0, past.emoji .. " " .. past.name, "")
+  check("offline", "--emoji --at -1", 0, past.emoji, "")
+  check("offline", "--at -1 --text", 0, past.name, "")
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
+      "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
       "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
-    check("invalid", args, 2, "Usage: moon.lua [--at UNIX_SECONDS | sync (github|slack) [--apply]]")
+    check("invalid", args, 2, "Usage: moon.lua [--emoji | --text] [--at UNIX_SECONDS]\n" ..
+      "       moon.lua sync (github|slack) [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
     check("invalid", "sync github", 2, "github invalid_token", token)
