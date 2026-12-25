@@ -1,4 +1,8 @@
 local root = arg[0]:match("^(.*[/])") or "./"
+if root:find("[;?]") then
+  io.stderr:write("invalid_script_path\n")
+  os.exit(2)
+end
 package.path = root .. "src/?.lua;" .. root .. "vendor/?.lua"
 package.cpath = ""
 
@@ -26,7 +30,7 @@ local function main()
     return usage()
   end
   local token = os.getenv("MOON_TOKEN")
-  if not token or token == "" or token:find("[%s%c]") then
+  if not require("credentials")(platform, token) then
     io.stderr:write(platform .. " invalid_token\n")
     return 2
   end

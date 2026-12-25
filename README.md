@@ -34,7 +34,9 @@ The example starts with manual previews. CI uses synthetic profiles.
 
 Sync requires a POSIX shell, curl 8.3+ and a platform-specific `MOON_TOKEN`
 in the process environment. Use a trusted checkout and inject one secret
-at a time from a secret manager. Keep tokens out of arguments and files.
+at a time from a secret manager. Unset `MOON_TOKEN` after use. The CLI
+rejects recognizable tokens for the other service, but cannot identify
+every token format. Keep tokens out of arguments and files.
 Each preview contacts the selected service and reads your current status.
 
 ```sh

@@ -8,7 +8,10 @@ local function fails(expected, ...)
   local value, code = request(...)
   assert(value == nil and code == expected, expected)
 end
-if mode ~= "normal" then
+if mode == "wrong_service" then
+  fails("invalid_token", "github_read", {query = "unused"})
+  return
+elseif mode ~= "normal" then
   fails(mode, "slack_read", nil)
   return
 end

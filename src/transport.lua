@@ -1,4 +1,5 @@
 local json = require("dkjson")
+local valid_token = require("credentials")
 local transport = { null = json.null }
 
 local endpoints = {
@@ -115,7 +116,7 @@ function transport.request(operation, payload)
   local url = endpoints[operation]
   if not url then return nil, "invalid_operation" end
   local token = os.getenv("MOON_TOKEN")
-  if not token or token == "" or token:find("[%s%c]") then return nil, "invalid_token" end
+  if not valid_token(operation:match("^(%a+)_"), token) then return nil, "invalid_token" end
   local encoded
   if operation == "slack_read" then
     if payload ~= nil then return nil, "invalid_payload" end

@@ -21,8 +21,11 @@ return function(root)
       "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
     check("invalid", args, 2, "Usage: moon.lua [--at UNIX_SECONDS | sync (github|slack) [--apply]]")
   end
-  for _, token in ipairs({"", "synthetic\nheader", " "}) do
+  for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
     check("invalid", "sync github", 2, "github invalid_token", token)
+  end
+  for _, token in ipairs({"ghp_synthetic", "github_pat_synthetic"}) do
+    check("invalid", "sync slack", 2, "slack invalid_token", token)
   end
   local read = "github_read\n"
   local write = read .. read .. "github_write\n"
