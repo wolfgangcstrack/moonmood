@@ -81,4 +81,29 @@ check slack '' 2 'Invalid apply'
 check slack TRUE 2 'Invalid apply'
 check slack $'true\ntouch injected' 2 'Invalid apply'
 [[ ! -e injected && ! -e "$ACTION_DIR/injected" ]]
+
+# Run the composite step through the real CLI, adapters and JSON transport.
+# Only the fixture can resolve as curl in this PATH.
+mkdir "$tmp/bin"
+ln -s "$(command -v lua5.4)" "$tmp/bin/lua5.4"
+ln -s "$(command -v mktemp)" "$tmp/bin/mktemp"
+cp "$root/tests/fixtures/transport/curl" "$tmp/bin/curl"
+chmod 700 "$tmp/bin/curl"
+echo '{"data":{"viewer":{"status":null}}}' > "$tmp/1.body"
+echo '{"ok":true,"profile":{"status_text":"private","status_emoji":"","status_expiration":0}}' > "$tmp/2.body"
+for platform in github slack; do
+  result=$(PATH="$tmp/bin" FAKE_CURL_DIR="$tmp" ACTION_DIR="$root" \
+    PLATFORM="$platform" APPLY=false /bin/bash -eo pipefail "$tmp/step" 2>&1)
+  case "$platform" in
+    github) [[ "$result" == "github "*' would_update' ]] ;;
+    slack) [[ "$result" == "slack "*' protected' ]] ;;
+  esac
+done
+[[ -f "$tmp/1.payload" && -f "$tmp/2.args" && ! -e "$tmp/3.args" ]]
+for marker in ';' '?'; do
+  ln -s "$root" "$tmp/path${marker}test"
+  status=0
+  lua5.4 -E "$tmp/path${marker}test/moon.lua" > "$tmp/log" 2>&1 || status=$?
+  [[ "$status" == 2 && $(cat "$tmp/log") == invalid_script_path ]]
+done
 echo 'ok action and workflow contracts'

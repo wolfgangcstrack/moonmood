@@ -33,5 +33,5 @@ jobs:
             TZ=America/New_York "lua$version" -E tests/run.lua tests/test_moon_phase.lua
             (cd "$RUNNER_TEMP" && "lua$version" -E "$GITHUB_WORKSPACE/moon.lua" --at 0)
           done
-      - name: Exercise composite action with a fake CLI
+      - name: Exercise composite action with simulated profiles
         run: bash tests/test_action.sh

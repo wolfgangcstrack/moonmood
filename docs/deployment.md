@@ -10,7 +10,8 @@ and publication subject to separate owner approval.
 1. Review the code, dependency licenses, action pins and offline CI results for
    the exact commit you plan to run. For a local smoke test, run
    `bash tests/test_action.sh` with Bash, Ruby (Psych) and `lua5.4` on PATH.
-   It runs the composite shell step against a fake CLI with a synthetic token.
+    It checks the composite step's arguments, then runs the real CLI with
+    synthetic profiles and a local curl substitute.
 2. After approval, use a dedicated private caller repository under the same
    owner. In the action repository, open **Settings → Actions → General →
    Access** and enable [private action sharing](https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories)
