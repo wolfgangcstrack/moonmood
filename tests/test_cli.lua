@@ -49,6 +49,7 @@ return function(root)
   check("failed", apply, 1, read .. prefix .. "read_failed")
   check("exception", apply, 1, read .. "operation_failed")
   check("ambiguous", apply, 1, write .. prefix .. "write_unverified")
+  check("denied", apply, 1, write .. prefix .. "github_forbidden")
   check("empty", "sync slack", 0, "slack_read\nslack " .. phase.emoji .. " would_update")
   local slack = "slack_read\nslack_read\nslack_write\nslack " .. phase.emoji .. " "
   check("empty", "sync slack --apply", 0, slack .. "updated")

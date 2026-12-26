@@ -84,7 +84,9 @@ check("slack_read", " \r\n{}\t")
 check("github_write", "{}", "curl_error", 200, 60)
 check("slack_write", "{}", "timeout", 200, 28)
 check("slack_read", "private text", "throttled", 429)
-for _, status in ipairs({ 301, 401, 403, 500, "000", "xyz" }) do
+check("slack_read", "private text", "invalid_auth", 401)
+check("github_write", "private text", "http_403", 403)
+for _, status in ipairs({ 301, 500, "000", "xyz" }) do
   check("github_write", "private text", "http_error", status)
 end
 for _, bad in ipairs({

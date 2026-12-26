@@ -118,6 +118,15 @@ return function(root)
     fails(fn, {errors = partial.errors}, "graphql_error")
   end
   fails(github.write, viewer(null), "invalid_response")
+  for _, case in ipairs({
+    {{type = "FORBIDDEN"}, "github_forbidden"},
+    {{extensions = {code = "INSUFFICIENT_SCOPES"}}, "missing_scope"},
+    {{type = "RATE_LIMITED"}, "rate_limited"},
+    {{message = "Resource not accessible by personal access token"}, "github_forbidden"},
+    {{type = "private detail", message = "private detail"}, "graphql_error"},
+  }) do
+    fails(github.write, {errors = {case[1]}}, case[2])
+  end
   fails(github.write, {data = {changeUserStatus = {status = null}}}, "unverified_write")
   for _, response in ipairs({changed("🌑", ""), changed(nil, ""), changed(null, ""),
       changed("🌕", "busy"), changed("🌕", nil), changed("🌕", false)}) do

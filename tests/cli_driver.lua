@@ -10,6 +10,9 @@ local function request(operation, payload)
   if scenario == "failed" then return nil, "private detail" end
   local phase = require("moon_phase").at(os.time())
   local writing = operation:match("_write$")
+  if writing and scenario == "denied" then
+    return {errors = {{type = "FORBIDDEN", message = "private detail"}}}
+  end
   if writing and scenario == "ambiguous" then return nil, "private detail" end
   if not writing then reads = reads + 1 end
   local protected = scenario == "protected" or (scenario == "changed" and reads == 2)

@@ -134,6 +134,8 @@ function transport.request(operation, payload)
   end
   if not output then return nil, exit == 28 and "timeout" or "curl_error" end
   local status = output:match("\n(%d%d%d)$")
+  if status == "401" then return nil, "invalid_auth" end
+  if status == "403" then return nil, "http_403" end
   if status == "429" then return nil, "throttled" end
   if not status or not status:match("^2") then return nil, "http_error" end
   local ok, response = pcall(decode, output:sub(1, -5))

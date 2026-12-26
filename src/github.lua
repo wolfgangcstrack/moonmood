@@ -31,12 +31,31 @@ for i, name in ipairs({
   ids[name], ids[moons[i]] = i - 1, i - 1
 end
 
+local error_types = {
+  FORBIDDEN = "github_forbidden",
+  INSUFFICIENT_SCOPES = "missing_scope",
+  RATE_LIMITED = "rate_limited",
+  UNAUTHORIZED = "invalid_auth",
+  UNPROCESSABLE = "github_unprocessable",
+  VALIDATION_FAILED = "github_validation_failed",
+}
+
+local function graphql_error(errors)
+  local first = type(errors) == "table" and errors[1]
+  if type(first) ~= "table" then return "graphql_error" end
+  local extension = type(first.extensions) == "table" and first.extensions.code
+  if first.message == "Resource not accessible by personal access token" then
+    return "github_forbidden"
+  end
+  return error_types[first.type] or error_types[extension] or "graphql_error"
+end
+
 local function request_status(transport, operation, payload, field)
   local reply, code = transport.request(operation, payload)
   if reply == nil then return nil, code end
   if type(reply) ~= "table" then return nil, "invalid_response" end
   -- GraphQL may return usable-looking partial data alongside errors.
-  if reply.errors ~= nil then return nil, "graphql_error" end
+  if reply.errors ~= nil then return nil, graphql_error(reply.errors) end
   local parent = type(reply.data) == "table" and reply.data[field]
   if type(parent) ~= "table" or parent.status == nil then
     return nil, "invalid_response"
