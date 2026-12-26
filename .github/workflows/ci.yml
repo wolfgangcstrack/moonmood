@@ -26,12 +26,12 @@ jobs:
       - name: Check syntax and run offline suite
         run: |
           for version in 5.4 5.5; do
-            for file in moon.lua src/*.lua tests/*.lua vendor/*.lua; do
+            for file in moonmood src/*.lua tests/*.lua vendor/*.lua; do
               "luac$version" -p "$file"
             done
             TZ=UTC "lua$version" -E tests/run.lua
             TZ=America/New_York "lua$version" -E tests/run.lua tests/test_moon_phase.lua
-            (cd "$RUNNER_TEMP" && "lua$version" -E "$GITHUB_WORKSPACE/moon.lua" --at 0)
+            (cd "$RUNNER_TEMP" && "lua$version" -E "$GITHUB_WORKSPACE/moonmood" --at 0)
           done
       - name: Exercise composite action with simulated profiles
         run: bash tests/test_action.sh

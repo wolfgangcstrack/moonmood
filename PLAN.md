@@ -1,4 +1,4 @@
-# Moon Phase Status: implementation and swarm handoff
+# MoonMood: implementation and swarm handoff
 
 V1 updates a personal GitHub or Slack status with the current moon emoji. Each platform works independently. A private GitHub Actions workflow runs every six hours, even when the owner's laptop is off. The reusable Lua code and composite action can be public.
 
@@ -12,7 +12,7 @@ Implementation authorized in a private repository. Public visibility, live profi
 
 Tests return `function(root)` where root ends in `/`. Use `require("fake")(responses, null)` for queued response objects or error code strings. `transport.null` is the sentinel. `require("dkjson")` resolves to `vendor/dkjson.lua`. Use `request("slack_read", nil)`. Phase names use title case. Missing or invalid credentials exit 2.
 
-Work in one directory with disjoint file ownership. The coordinator owns `moon.lua`, `src/sync.lua`, `tests/run.lua`, `tests/test_sync.lua`, `tests/test_cli.lua`, `.gitignore`, `README.md` and integration changes. Ignore local secrets and temporary output. Keep this plan available to every agent. Record any interface change centrally before consumers adopt it.
+Work in one directory with disjoint file ownership. The coordinator owns `moonmood`, `src/sync.lua`, `tests/run.lua`, `tests/test_sync.lua`, `tests/test_cli.lua`, `.gitignore`, `README.md` and integration changes. Ignore local secrets and temporary output. Keep this plan available to every agent. Record any interface change centrally before consumers adopt it.
 
 1. Create the directories, an assertion-based test runner that accepts a test file or the full suite, and a fake transport that records calls in memory. Test files return functions. Resolve module paths from the script directory. Run source with `lua5.4 -E` and test compatibility with Lua 5.5.
 2. Freeze these Lua interfaces. Use zero-based phase IDs externally and `id + 1` for Lua array lookups. Errors are fixed short codes, never raw exceptions or response bodies.

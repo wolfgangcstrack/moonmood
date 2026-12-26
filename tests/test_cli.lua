@@ -5,7 +5,7 @@ return function(root)
   local cmd = quote(arg[first]) .. " -E " .. quote(root .. "tests/cli_driver.lua")
   local function check(scenario, args, exit, expected, token)
     local p = assert(io.popen("MOON_TOKEN=" .. quote(token or "synthetic") .. " " ..
-      cmd .. " " .. scenario .. " " .. quote(root .. "moon.lua") .. " " .. args .. " 2>&1"))
+      cmd .. " " .. scenario .. " " .. quote(root .. "moonmood") .. " " .. args .. " 2>&1"))
     local output = p:read("a")
     local _, why, code = p:close()
     assert(why == "exit" and code == exit, scenario .. ": exit " .. code)
@@ -26,8 +26,8 @@ return function(root)
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
       "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
       "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
-    check("invalid", args, 2, "Usage: moon.lua [--emoji | --text | --both] [--at UNIX_SECONDS]\n" ..
-      "       moon.lua sync (github|slack) [--apply]")
+    check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --both] [--at UNIX_SECONDS]\n" ..
+      "       moonmood sync (github|slack) [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
     check("invalid", "sync github", 2, "github invalid_token", token)

@@ -1,20 +1,24 @@
-# Moon Phase Status
+# MoonMood
+
+Let the moon set your status.
 
 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘
 
-Show the current lunar phase in your terminal, or use its emoji as your
-personal GitHub or Slack status. The calculator works offline with Lua 5.4
+MoonMood shows the current lunar phase in your terminal or syncs its emoji
+to your GitHub or Slack status. It's written in Lua, Portuguese for *moon*.
+The calculator works offline with Lua 5.4
 or 5.5. It estimates the Moon's position relative to the Sun and divides
 the orbit into eight equal angles. Each icon lasts several days.
 
 ```sh
-lua5.4 -E moon.lua
-lua5.4 -E moon.lua --emoji
-lua5.4 -E moon.lua --text
-lua5.4 -E moon.lua --both
-lua5.4 -E moon.lua --at 1700000000
+./moonmood
+./moonmood --emoji
+./moonmood --text
+./moonmood --both
+./moonmood --at 1700000000
 ```
 
+If your interpreter is named `lua5.4`, use `lua5.4 -E moonmood` instead.
 The CLI prints just the emoji by default (`--emoji`). Use `--text` for
 the phase name alone or `--both` for the emoji and name. All work with `--at`.
 
@@ -47,10 +51,10 @@ Each preview contacts the selected service and reads your current status.
 
 ```sh
 # With the GitHub credential only:
-lua5.4 -E moon.lua sync github
+./moonmood sync github
 
 # With the Slack user credential only:
-lua5.4 -E moon.lua sync slack
+./moonmood sync slack
 ```
 
 Append `--apply` to authorize an update. Sync always uses the current

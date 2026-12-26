@@ -87,7 +87,7 @@ local function supported()
 end
 
 local curl = [[curl --disable --silent --proto '=https' --max-redirs 0 --connect-timeout 5 --max-time 20 ]]
-  .. [[--user-agent moon-phase-status/1 --variable %MOON_TOKEN --expand-header 'Authorization: Bearer {{MOON_TOKEN}}' ]]
+  .. [[--user-agent MoonMood/1 --variable %MOON_TOKEN --expand-header 'Authorization: Bearer {{MOON_TOKEN}}' ]]
   .. [[--write-out '\n%{http_code}' ]]
 
 local function send(directory, payload, url)

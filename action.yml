@@ -1,4 +1,4 @@
-name: Moon Phase Status
+name: MoonMood
 description: Preview or update a personal moon status on Ubuntu 24.04 with Lua 5.4 and curl 8.3+
 inputs:
   platform:
@@ -11,7 +11,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Sync moon status
+    - name: Sync MoonMood
       shell: bash
       env:
         ACTION_DIR: ${{ github.action_path }}
@@ -30,4 +30,4 @@ runs:
           *) echo 'Invalid apply' >&2; exit 2 ;;
         esac
         cd -- "$ACTION_DIR"
-        exec lua5.4 -E moon.lua "$@"
+        exec lua5.4 -E moonmood "$@"

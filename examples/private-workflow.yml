@@ -1,4 +1,4 @@
-name: Personal moon status
+name: MoonMood
 'on':
   workflow_dispatch:
 permissions: {}
@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
-      group: moon-status-github
+      group: moonmood-github
       cancel-in-progress: false
     steps:
       - name: Install Lua and check curl
@@ -17,7 +17,7 @@ jobs:
           sudo apt-get install -y lua5.4
           version=$(curl --disable --version | awk 'NR == 1 {print $2}')
           dpkg --compare-versions "$version" ge 8.3.0
-      - uses: REPLACE-OWNER/moon-phase-status@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA
+      - uses: REPLACE-OWNER/moonmood@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA
         with:
           platform: github
           apply: 'false'
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     concurrency:
-      group: moon-status-slack
+      group: moonmood-slack
       cancel-in-progress: false
     steps:
       - name: Install Lua and check curl
@@ -37,7 +37,7 @@ jobs:
           sudo apt-get install -y lua5.4
           version=$(curl --disable --version | awk 'NR == 1 {print $2}')
           dpkg --compare-versions "$version" ge 8.3.0
-      - uses: REPLACE-OWNER/moon-phase-status@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA
+      - uses: REPLACE-OWNER/moonmood@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA
         with:
           platform: slack
           apply: 'false'

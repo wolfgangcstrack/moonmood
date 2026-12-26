@@ -21,7 +21,7 @@ and publication subject to separate owner approval.
    If the action later becomes public, keep the caller and secrets private.
 3. Confirm the caller permits the action. Restrict write access and protect
    workflow changes: anyone who can change the workflow could expose its secrets.
-   Copy the example to `.github/workflows/moon.yml` on the caller's default
+    Copy the example to `.github/workflows/moonmood.yml` on the caller's default
    branch. Replace both `REPLACE-OWNER` values and each SHA placeholder with
    the reviewed full 40-character commit SHA. Remove jobs for unused platforms.
    Keep the remote `uses:` references, no checkout, and `permissions: {}`.
@@ -47,7 +47,7 @@ secret as `MOON_TOKEN` to the action step. Keep secrets out of inputs and logs.
   defer unattended use until secure refresh storage exists. Stop if Slack
   rejects blank text or the emoji fails to render alone.
 
-In **Actions → Personal moon status → Run workflow**, select the reviewed
+In **Actions → MoonMood → Run workflow**, select the reviewed
 default branch. Verify the preview and unchanged profile. After write approval,
 set `apply: 'true'` only in that job and run manually. Check the result on the
 profile and confirm a repeat run skips the write. Verify that GitHub keeps

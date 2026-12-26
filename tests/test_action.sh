@@ -39,12 +39,12 @@ secrets.each do |platform, secret|
   job = caller.fetch("jobs").fetch(platform)
   raise if job.key?("needs") || job.key?("env")
   raise unless job["runs-on"] == "ubuntu-24.04" && job["timeout-minutes"] == 5
-  raise unless job["concurrency"] == {"group"=>"moon-status-#{platform}", "cancel-in-progress"=>false}
+  raise unless job["concurrency"] == {"group"=>"moonmood-#{platform}", "cancel-in-progress"=>false}
   setup, sync = job.fetch("steps")
   raise unless job["steps"].size == 2 && !setup.key?("env") && !setup.key?("uses")
   raise if setup.fetch("run").include?("secrets")
   raise unless setup["run"].include?("lua5.4") && setup["run"].include?("ge 8.3.0")
-  raise unless sync.fetch("uses").end_with?("/moon-phase-status@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA")
+  raise unless sync.fetch("uses").end_with?("/moonmood@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA")
   raise unless sync["with"] == {"platform"=>platform, "apply"=>"false"}
   raise unless sync["env"] == {"MOON_TOKEN"=>'${{ secrets.' + secret + ' }}'}
 end
@@ -52,8 +52,8 @@ RUBY
 
 export ACTION_DIR="$tmp/action with spaces"
 mkdir "$ACTION_DIR" "$tmp/unrelated"
-cat > "$ACTION_DIR/moon.lua" <<'LUA'
-assert(arg[-1] == "-E" and arg[0] == "moon.lua")
+cat > "$ACTION_DIR/moonmood" <<'LUA'
+assert(arg[-1] == "-E" and arg[0] == "moonmood")
 assert(os.getenv("MOON_TOKEN") == "synthetic-only")
 print(table.concat(arg, " "))
 os.exit(tonumber(os.getenv("FAKE_EXIT")))
@@ -103,7 +103,7 @@ done
 for marker in ';' '?'; do
   ln -s "$root" "$tmp/path${marker}test"
   status=0
-  lua5.4 -E "$tmp/path${marker}test/moon.lua" > "$tmp/log" 2>&1 || status=$?
+  lua5.4 -E "$tmp/path${marker}test/moonmood" > "$tmp/log" 2>&1 || status=$?
   [[ "$status" == 2 && $(cat "$tmp/log") == invalid_script_path ]]
 done
 echo 'ok action and workflow contracts'

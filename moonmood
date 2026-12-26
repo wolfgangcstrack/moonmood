@@ -1,3 +1,4 @@
+#!/usr/bin/env -S lua -E
 local root = arg[0]:match("^(.*[/])") or "./"
 if root:find("[;?]") then
   io.stderr:write("invalid_script_path\n")
@@ -7,8 +8,8 @@ package.path = root .. "src/?.lua;" .. root .. "vendor/?.lua"
 package.cpath = ""
 
 local function usage()
-  io.stderr:write("Usage: moon.lua [--emoji | --text | --both] [--at UNIX_SECONDS]\n",
-    "       moon.lua sync (github|slack) [--apply]\n")
+  io.stderr:write("Usage: moonmood [--emoji | --text | --both] [--at UNIX_SECONDS]\n",
+    "       moonmood sync (github|slack) [--apply]\n")
   return 2
 end
 
