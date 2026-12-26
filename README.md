@@ -35,3 +35,13 @@ hasn't been tested on a live account yet.
 
 See the [deployment guide](docs/deployment.md) for token setup and scheduled
 updates, or [how MoonMood calculates the phase](docs/accuracy.md) for accuracy details.
+
+## Offline checks
+
+```sh
+lua5.4 -E tests/run.lua
+lua5.5 -E tests/run.lua
+bash tests/test_action.sh
+```
+
+The action test uses simulated profiles and requires Ruby and Lua 5.4.
