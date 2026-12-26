@@ -36,10 +36,14 @@ local function crossing(reference, target)
   return (lo + hi) / 2
 end
 
-return function(root)
-  test_display()
+local function check_fixture(root, first, last, expected)
+  local path = ("tests/fixtures/astronomy/usno-%d-%d.txt"):format(first, last)
+  local years = {}
+  for year = first, last do
+    years[year] = { count = 0, total = 0, maximum = 0 }
+  end
   local count, total, maximum, previous = 0, 0, 0, 0
-  for line in io.lines(root .. "tests/fixtures/astronomy/usno-2025-2027.txt") do
+  for line in io.lines(root .. path) do
     local seconds, angle = line:match("^(%d+) (%d+)$")
     local reference, target = tonumber(seconds), tonumber(angle)
     count = count + 1
@@ -47,11 +51,30 @@ return function(root)
     previous = reference
     assert(phase.at(reference).id == target / 45, line)
     local minutes = math.abs(crossing(reference, target) - reference) / 60
+    local stats = assert(years[os.date("!*t", reference).year], line)
+    stats.count = stats.count + 1
+    stats.total = stats.total + minutes
+    stats.maximum = math.max(stats.maximum, minutes)
     total = total + minutes
     maximum = math.max(maximum, minutes)
   end
-  assert(count == 148)
-  local mean = total / count
-  print(("USNO: %d events, mean absolute %.3f min, maximum %.3f min"):format(count, mean, maximum))
-  assert(mean < 15 and maximum < 45, "lunar timing error exceeds tolerance")
+  assert(count == expected, "incomplete fixture: " .. path)
+  local worst_mean, worst_year = 0, first
+  for year = first, last do
+    local stats = years[year]
+    assert(stats.count >= 49 and stats.count <= 50, "unexpected phase count in " .. year)
+    local mean = stats.total / stats.count
+    assert(mean < 15 and stats.maximum < 45,
+      ("USNO %d: mean %.3f min (limit 15), maximum %.3f min (limit 45)")
+        :format(year, mean, stats.maximum))
+    if mean > worst_mean then worst_mean, worst_year = mean, year end
+  end
+  print(("USNO %d–%d: %d events, mean absolute %.3f min, maximum %.3f min, worst annual mean %.3f min (%d)")
+    :format(first, last, count, total / count, maximum, worst_mean, worst_year))
+end
+
+return function(root)
+  test_display()
+  check_fixture(root, 2025, 2027, 148)
+  check_fixture(root, 2028, 2100, 3612)
 end
