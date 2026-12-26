@@ -17,7 +17,7 @@ local read_query = [[
 local mutation = [[
   mutation($input: ChangeUserStatusInput!) {
     changeUserStatus(input: $input) {
-      status { emoji message }
+      status { emoji message expiresAt indicatesLimitedAvailability organization { id } }
     }
   }
 ]]
@@ -61,27 +61,36 @@ function github.read(transport)
   end
 
   -- Omitting organizationId on a write would make a restricted status public.
-  if org ~= null or status.indicatesLimitedAvailability or status.expiresAt ~= null
-      or (status.message ~= null and status.message ~= "") then
+  if org ~= null or status.indicatesLimitedAvailability or status.expiresAt ~= null then
     return {kind = "protected"}
   end
-  if status.emoji == null or status.emoji == "" then return {kind = "empty"} end
-  local id = ids[status.emoji]
-  if id == nil then return {kind = "protected"} end
-  return {kind = "moon", id = id}
+  local state = {kind = "empty", emoji = status.emoji, message = status.message}
+  if status.emoji ~= null and status.emoji ~= "" then
+    state.id = ids[status.emoji]
+    state.kind = state.id and "moon" or "other"
+  end
+  return state
 end
 
-function github.write(transport, phase)
+function github.write(transport, phase, state)
   if type(phase.id) ~= "number" or not phase.emoji or moons[phase.id + 1] ~= phase.emoji then
     return nil, "invalid_phase"
   end
+  if not state or state.kind == "protected" then return nil, "invalid_status" end
+  -- changeUserStatus replaces the status, so explicitly carry forward its text.
+  local input = {emoji = phase.emoji}
+  if state.message ~= transport.null then input.message = state.message end
   local status, code = request_status(transport, "github_write", {
     query = mutation,
-    variables = {input = {emoji = phase.emoji}},
+    variables = {input = input},
   }, "changeUserStatus")
   if status == nil then return nil, code end
-  if type(status) ~= "table" or ids[status.emoji] ~= phase.id
-      or (status.message ~= transport.null and status.message ~= "") then
+  if type(status) ~= "table" then return nil, "unverified_write" end
+  local returned_message = status.message == transport.null and "" or status.message
+  if ids[status.emoji] ~= phase.id
+      or status.expiresAt ~= transport.null or status.organization ~= transport.null
+      or status.indicatesLimitedAvailability ~= false
+      or returned_message ~= (input.message or "") then
     return nil, "unverified_write"
   end
   return true

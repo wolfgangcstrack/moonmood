@@ -14,17 +14,19 @@ return function(root)
   end
   local moon = require("moon_phase")
   local phase = moon.at(1700000000)
-  check("offline", "", 0, phase.emoji .. " " .. phase.name, "")
+  check("offline", "", 0, phase.emoji, "")
+  check("offline", "--both", 0, phase.emoji .. " " .. phase.name, "")
   check("offline", "--emoji", 0, phase.emoji, "")
   check("offline", "--text", 0, phase.name, "")
   local past = moon.at(-1)
-  check("offline", "--at -1", 0, past.emoji .. " " .. past.name, "")
+  check("offline", "--at -1", 0, past.emoji, "")
+  check("offline", "--at -1 --both", 0, past.emoji .. " " .. past.name, "")
   check("offline", "--emoji --at -1", 0, past.emoji, "")
   check("offline", "--at -1 --text", 0, past.name, "")
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
       "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
       "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
-    check("invalid", args, 2, "Usage: moon.lua [--emoji | --text] [--at UNIX_SECONDS]\n" ..
+    check("invalid", args, 2, "Usage: moon.lua [--emoji | --text | --both] [--at UNIX_SECONDS]\n" ..
       "       moon.lua sync (github|slack) [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
@@ -42,6 +44,7 @@ return function(root)
   check("old", apply, 0, write .. prefix .. "updated")
   check("same", apply, 0, read .. prefix .. "unchanged")
   check("protected", apply, 0, read .. prefix .. "protected")
+  check("message", apply, 0, write .. prefix .. "updated")
   check("changed", apply, 0, read .. read .. prefix .. "changed")
   check("failed", apply, 1, read .. prefix .. "read_failed")
   check("exception", apply, 1, read .. "operation_failed")

@@ -11,11 +11,12 @@ the orbit into eight equal angles. Each icon lasts several days.
 lua5.4 -E moon.lua
 lua5.4 -E moon.lua --emoji
 lua5.4 -E moon.lua --text
+lua5.4 -E moon.lua --both
 lua5.4 -E moon.lua --at 1700000000
 ```
 
-By default the CLI prints both the emoji and phase name. Use `--emoji`
-or `--text` to print just one. Either flag works with `--at`.
+The CLI prints just the emoji by default (`--emoji`). Use `--text` for
+the phase name alone or `--both` for the emoji and name. All work with `--at`.
 
 `--at` takes integer Unix seconds. For the math and reference data, see
 [Accuracy](docs/accuracy.md). To reuse just the calculator, copy
@@ -53,19 +54,20 @@ lua5.4 -E moon.lua sync slack
 ```
 
 Append `--apply` to authorize an update. Sync always uses the current
-time. The profile gets only the emoji. The CLI reports:
+time. GitHub sync replaces any existing emoji and keeps the status text,
+including spaces. Slack sync skips statuses with text or non-moon emoji.
+The CLI reports:
 
-- `would_update`: a preview found an empty status or an old moon.
+- `would_update`: the current emoji is missing or different and can be updated.
 - `unchanged`: the right moon is already there.
-- `protected`: the status has text, another emoji, an expiration, a GitHub
-  organization restriction or limited availability. This covers typical
-  meeting and calendar statuses.
+- `protected`: the status expires, has restricted visibility or indicates
+  limited availability. Slack also protects text and non-moon emoji.
 - `changed`: the second read found a different status, so the write was skipped.
 - `updated`: the service returned the expected moon.
 
-A permanent, text-free moon you set yourself looks exactly like one set by
-this tool. An edit after the second read can still be overwritten. To keep
-a manual moon, pause the corresponding workflow job and cancel active runs
+GitHub's mutation replaces the status, so the tool sends the existing message
+back with the new emoji. An edit after the second read can still be overwritten.
+To keep a manual emoji, pause the corresponding workflow job and cancel active runs
 before editing. Clearing a status makes it eligible again.
 
 Exit code 0 means success or a deliberate skip, 2 means invalid arguments

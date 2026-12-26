@@ -13,7 +13,9 @@ return function(root)
     return {data = {viewer = {status = s}}}
   end
   local function changed(emoji, message)
-    return {data = {changeUserStatus = {status = {emoji = emoji, message = message}}}}
+    local s = status(emoji)
+    s.message = message
+    return {data = {changeUserStatus = {status = s}}}
   end
   local function read(s, kind, id)
     local transport = fake({viewer(s)}, null)
@@ -27,7 +29,7 @@ return function(root)
   end
   local function fails(fn, response, expected)
     local transport = fake({response}, null)
-    local result, code = fn(transport, {id = 4, emoji = "🌕"})
+    local result, code = fn(transport, {id = 4, emoji = "🌕"}, {kind = "empty"})
     assert(result == nil and code == expected, tostring(code))
     assert(#transport.calls == 1)
   end
@@ -42,13 +44,13 @@ return function(root)
     for _, emoji in ipairs(pair) do
       read(status(emoji), "moon", phase.id)
       local transport = fake({changed(emoji, "")}, null)
-      assert(github.write(transport, phase))
+      assert(github.write(transport, phase, {kind = "empty"}))
       local call = transport.calls[1]
       assert(call.operation == "github_write")
       local query = call.payload.query
       assert(query:find("$input: ChangeUserStatusInput!", 1, true))
       assert(query:find("changeUserStatus(input: $input)", 1, true))
-      assert(query:match("status%s*{%s*emoji%s+message%s*}"))
+      for key in pairs(status(null)) do assert(query:find(key, 1, true)) end
       assert(not query:find(phase.emoji, 1, true))
       local input = call.payload.variables.input
       assert(input.emoji == phase.emoji)
@@ -56,13 +58,13 @@ return function(root)
     end
   end
   read(status(":moon:"), "moon", 3)
-  assert(github.write(fake({changed(":moon:", null)}, null), {id = 3, emoji = "🌔"}))
+  assert(github.write(fake({changed(":moon:", null)}, null), {id = 3, emoji = "🌔"}, {kind = "empty"}))
   read(null, "empty")
   read(status(null), "empty")
   read(status(""), "empty")
   for key, value in pairs({
     organization = {id = "private"}, indicatesLimitedAvailability = true,
-    expiresAt = "2030-01-01T00:00:00Z", message = " ",
+    expiresAt = "2030-01-01T00:00:00Z",
   }) do
     for _, emoji in ipairs({null, "🌕"}) do
       local s = status(emoji)
@@ -70,8 +72,30 @@ return function(root)
       read(s, "protected")
     end
   end
-  read(status(":calendar:"), "protected")
-  read(status("🌝"), "protected")
+  read(status(":calendar:"), "other")
+  read(status("🌝"), "other")
+  local sync = require("sync")
+  local full = {id = 4, emoji = "🌕"}
+  local text = '  Working on "Lua" 🌱  '
+  for _, emoji in ipairs({null, ":coffee:", "🌗"}) do
+    local s = status(emoji)
+    s.message = text
+    local t = fake({viewer(s), viewer(s), changed("🌕", text)}, null)
+    local ok, outcome = sync(github, t, full, true)
+    assert(ok and outcome == "updated")
+    local payload = t.calls[3].payload
+    assert(payload.variables.input.message == text and not payload.query:find(text, 1, true))
+    local lost = fake({viewer(s), viewer(s), changed("🌕", "")}, null)
+    assert(not sync(github, lost, full, true))
+    for _, key in ipairs({"message", "emoji"}) do
+      local edited = status(emoji)
+      edited.message = text
+      edited[key] = "edited"
+      local race = fake({viewer(s), viewer(edited)}, null)
+      local skipped, reason = sync(github, race, full, true)
+      assert(skipped and reason == "changed" and #race.calls == 2)
+    end
+  end
   for key in pairs(status(null)) do
     local s = status(null)
     s[key] = nil

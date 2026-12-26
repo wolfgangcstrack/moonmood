@@ -7,7 +7,7 @@ package.path = root .. "src/?.lua;" .. root .. "vendor/?.lua"
 package.cpath = ""
 
 local function usage()
-  io.stderr:write("Usage: moon.lua [--emoji | --text] [--at UNIX_SECONDS]\n",
+  io.stderr:write("Usage: moon.lua [--emoji | --text | --both] [--at UNIX_SECONDS]\n",
     "       moon.lua sync (github|slack) [--apply]\n")
   return 2
 end
@@ -24,7 +24,7 @@ local function main()
         local value = arg[i] or ""
         time = value:match("^%-?%d+$") and tonumber(value)
         if math.type(time) ~= "integer" then return usage() end
-      elseif (option == "--emoji" or option == "--text") and not format then
+      elseif (option == "--emoji" or option == "--text" or option == "--both") and not format then
         format = option
       else
         return usage()
@@ -32,9 +32,9 @@ local function main()
       i = i + 1
     end
     local phase = moon.at(time or os.time())
-    if format == "--emoji" then print(phase.emoji)
+    if format == "--both" then print(phase.emoji .. " " .. phase.name)
     elseif format == "--text" then print(phase.name)
-    else print(phase.emoji .. " " .. phase.name) end
+    else print(phase.emoji) end
     return 0
   end
 

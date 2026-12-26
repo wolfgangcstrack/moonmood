@@ -50,8 +50,9 @@ secret as `MOON_TOKEN` to the action step. Keep secrets out of inputs and logs.
 In **Actions → Personal moon status → Run workflow**, select the reviewed
 default branch. Verify the preview and unchanged profile. After write approval,
 set `apply: 'true'` only in that job and run manually. Check the result on the
-profile and confirm a repeat run skips the write. Test that a manual text
-status survives. Restore the previous status only if the test update is still
+profile and confirm a repeat run skips the write. Verify that GitHub keeps
+the exact status text when replacing an emoji and Slack skips a text status.
+Restore the previous status only if the test update is still
 present. Confirm failure notifications before scheduling.
 
 ## Schedule, pause and recover

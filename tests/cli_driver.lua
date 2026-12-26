@@ -14,6 +14,10 @@ local function request(operation, payload)
   if not writing then reads = reads + 1 end
   local protected = scenario == "protected" or (scenario == "changed" and reads == 2)
   local text = protected and "private detail" or ""
+  if scenario == "message" then
+    text = "private detail"
+    if writing then assert(payload.variables.input.message == text) end
+  end
   local emoji = ""
   if writing or scenario == "same" then emoji = phase.emoji end
   if scenario == "old" and not writing then
@@ -27,7 +31,7 @@ local function request(operation, payload)
       status_emoji = writing and payload.profile.status_emoji or ""}}
   end
   local status = {emoji = emoji, message = text, expiresAt = null,
-    organization = null, indicatesLimitedAvailability = false}
+    organization = null, indicatesLimitedAvailability = scenario == "protected"}
   if writing then return {data = {changeUserStatus = {status = status}}} end
   if emoji == "" and text == "" then status = null end
   return {data = {viewer = {status = status}}}

@@ -18,12 +18,12 @@ Work in one directory with disjoint file ownership. The coordinator owns `moon.l
 2. Freeze these Lua interfaces. Use zero-based phase IDs externally and `id + 1` for Lua array lookups. Errors are fixed short codes, never raw exceptions or response bodies.
    - `moon_phase.at(unix_seconds)` returns `{id, degrees, name, emoji}`. `moon_phase.classify(degrees)` returns the ID. IDs 0–7: 🌑 new, 🌒 waxing crescent, 🌓 first quarter, 🌔 waxing gibbous, 🌕 full, 🌖 waning gibbous, 🌗 last quarter, 🌘 waning crescent.
    - `transport.request(operation, payload)` returns a decoded response table or `nil, code`. Allowed operations: `github_read`, `github_write`, `slack_read`, `slack_write`. The transport owns JSON, endpoint selection and authentication. Expose an explicit JSON null sentinel. Inject this interface into each adapter.
-   - `adapter.read(transport)` returns `{kind="empty"}`, `{kind="moon", id=N}`, `{kind="protected"}` or `nil, code`. `adapter.write(transport, phase)` returns `true` only after verifying the returned status, otherwise `nil, code`. Keep platform-specific fields inside the adapter.
-3. Implement the CLI. No arguments prints today's emoji and name offline. `--at <unix-seconds>` supports reproducible offline previews. `sync github` or `sync slack` reads and previews by default. Require `--apply` for writes. Reject date overrides in sync mode, unknown inputs and missing credentials. Exit 0 for success or intentional skips, 2 for invalid use, 1 for operational failure. Print only the platform, desired phase and a fixed outcome code in sync mode.
+   - `adapter.read(transport)` returns an empty, moon, other (GitHub only) or protected state, or `nil, code`. Compare both emoji and message between GitHub reads. `adapter.write(transport, phase, state)` returns `true` only after verifying the returned status, otherwise `nil, code`.
+3. Implement the CLI. No arguments prints today's emoji offline. `--text` prints the name and `--both` prints both. `--at <unix-seconds>` supports reproducible offline previews. `sync github` or `sync slack` reads and previews by default. Require `--apply` for writes. Reject date overrides in sync mode, unknown inputs and missing credentials. Exit 0 for success or intentional skips, 2 for invalid use, 1 for operational failure. Print only the platform, desired phase and a fixed outcome code in sync mode.
 
 ### Status policy shared by both adapters
 
-Only a confirmed empty status or a permanent, unrestricted, text-free moon from the list above is eligible. Preserve text, non-moon emoji, temporary statuses, calendar indicators, limited availability and restricted visibility by skipping the entire status. Reject malformed or incomplete reads. An explicit null status can mean empty only when the platform confirms a successful read.
+GitHub replaces any emoji on a permanent public status and preserves the message. Slack only updates empty statuses or permanent text-free moons. Skip temporary statuses, limited availability and restricted visibility. Reject malformed or incomplete reads. An explicit null status can mean empty only when the platform confirms a successful read.
 
 Skip matching phases. Before writing, read again and abort if eligibility or the observed phase changed. A manual edit between the final read and write can still race. A manually chosen permanent moon is indistinguishable from ours without storage. Document both limitations and how to pause one platform. Clearing a status lets the moon return on the next run.
 
@@ -68,7 +68,7 @@ Own `src/transport.lua`, `vendor/`, `tests/test_transport.lua` and `tests/fixtur
 Own `src/github.lua`, `tests/test_github.lua` and `tests/fixtures/github/`.
 
 - Read `viewer.status` with `emoji`, `message`, `expiresAt`, `indicatesLimitedAvailability` and `organization { id }`. Treat any GraphQL errors, including partial HTTP 200 results, as failure. Protect organization-restricted statuses because omitting `organizationId` on write makes a status public.
-- Normalize native emoji and [GitHub names](https://api.github.com/emojis), including both `:moon:` and `:waxing_gibbous_moon:` for 🌔. Use GraphQL variables for [`changeUserStatus`](https://docs.github.com/en/graphql/reference/users#changeuserstatusinput). Write only the desired Unicode emoji on eligible statuses. Verify returned emoji and blank message.
+- Normalize native emoji and [GitHub names](https://api.github.com/emojis), including both `:moon:` and `:waxing_gibbous_moon:` for 🌔. Use GraphQL variables for [`changeUserStatus`](https://docs.github.com/en/graphql/reference/users#changeuserstatusinput). Pass the final read to `github.write` and verify the new emoji and unchanged message.
 - Test all eight phases, both aliases, private and busy statuses, missing fields, null status, expired credentials, partial data and unexpected mutation results.
 
 ### D. Slack
