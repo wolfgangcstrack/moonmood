@@ -16,6 +16,8 @@ Works offline with Lua 5.4 or 5.5.
 ./moonmood --both --at 1700000000  # 🌑 New Moon (Unix seconds)
 ```
 
+If Lua is installed as `lua5.4`, use `lua5.4 -E moonmood` in place of `./moonmood`.
+
 ## Sync your status
 
 Sync requires a POSIX shell and curl 8.3+. Set `MOON_TOKEN` in the
