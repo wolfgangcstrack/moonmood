@@ -8,7 +8,7 @@ local read_query = [[
         message
         expiresAt
         indicatesLimitedAvailability
-        organization { id }
+        organization { __typename }
       }
     }
   }
@@ -17,7 +17,7 @@ local read_query = [[
 local mutation = [[
   mutation($input: ChangeUserStatusInput!) {
     changeUserStatus(input: $input) {
-      status { emoji message expiresAt indicatesLimitedAvailability organization { id } }
+      status { emoji message expiresAt indicatesLimitedAvailability organization { __typename } }
     }
   }
 ]]
@@ -47,7 +47,14 @@ local function graphql_error(errors)
   if first.message == "Resource not accessible by personal access token" then
     return "github_forbidden"
   end
-  return error_types[first.type] or error_types[extension] or "graphql_error"
+  local code = error_types[first.type] or error_types[extension] or "graphql_error"
+  if code == "missing_scope" and type(first.message) == "string" then
+    -- Match only the required scopes, never the list of granted scopes.
+    local required = first.message:match("requires one of the following scopes: %['([^']+)'%]")
+    if required == "user" then return "missing_user_scope" end
+    if required == "read:org" then return "missing_read_org_scope" end
+  end
+  return code
 end
 
 local function request_status(transport, operation, payload, field)
@@ -75,7 +82,7 @@ function github.read(transport)
       or (status.message ~= null and type(status.message) ~= "string")
       or (status.expiresAt ~= null and type(status.expiresAt) ~= "string")
       or type(status.indicatesLimitedAvailability) ~= "boolean"
-      or (org ~= null and (type(org) ~= "table" or type(org.id) ~= "string" or org.id == "")) then
+      or (org ~= null and (type(org) ~= "table" or org.__typename ~= "Organization")) then
     return nil, "invalid_response"
   end
 

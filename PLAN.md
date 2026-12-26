@@ -67,7 +67,7 @@ Own `src/transport.lua`, `vendor/`, `tests/test_transport.lua` and `tests/fixtur
 
 Own `src/github.lua`, `tests/test_github.lua` and `tests/fixtures/github/`.
 
-- Read `viewer.status` with `emoji`, `message`, `expiresAt`, `indicatesLimitedAvailability` and `organization { id }`. Treat any GraphQL errors, including partial HTTP 200 results, as failure. Protect organization-restricted statuses because omitting `organizationId` on write makes a status public.
+- Read `viewer.status` with `emoji`, `message`, `expiresAt`, `indicatesLimitedAvailability` and `organization { __typename }`. Treat any GraphQL errors, including partial HTTP 200 results, as failure. Protect organization-restricted statuses because omitting `organizationId` on write makes a status public.
 - Normalize native emoji and [GitHub names](https://api.github.com/emojis), including both `:moon:` and `:waxing_gibbous_moon:` for 🌔. Use GraphQL variables for [`changeUserStatus`](https://docs.github.com/en/graphql/reference/users#changeuserstatusinput). Pass the final read to `github.write` and verify the new emoji and unchanged message.
 - Test all eight phases, both aliases, private and busy statuses, missing fields, null status, expired credentials, partial data and unexpected mutation results.
 

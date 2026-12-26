@@ -24,7 +24,7 @@ return function(root)
     local call = transport.calls[1]
     assert(call.operation == "github_read")
     local query = call.payload.query
-    assert(query:match("viewer%s*{%s*status%s*{") and query:match("organization%s*{%s*id%s*}"))
+    assert(query:match("viewer%s*{%s*status%s*{") and query:match("organization%s*{%s*__typename%s*}"))
     for key in pairs(status(null)) do assert(query:find(key, 1, true)) end
   end
   local function fails(fn, response, expected)
@@ -50,6 +50,7 @@ return function(root)
       local query = call.payload.query
       assert(query:find("$input: ChangeUserStatusInput!", 1, true))
       assert(query:find("changeUserStatus(input: $input)", 1, true))
+      assert(query:match("organization%s*{%s*__typename%s*}"))
       for key in pairs(status(null)) do assert(query:find(key, 1, true)) end
       assert(not query:find(phase.emoji, 1, true))
       local input = call.payload.variables.input
@@ -63,7 +64,7 @@ return function(root)
   read(status(null), "empty")
   read(status(""), "empty")
   for key, value in pairs({
-    organization = {id = "private"}, indicatesLimitedAvailability = true,
+    organization = {__typename = "Organization"}, indicatesLimitedAvailability = true,
     expiresAt = "2030-01-01T00:00:00Z",
   }) do
     for _, emoji in ipairs({null, "🌕"}) do
@@ -121,6 +122,8 @@ return function(root)
   for _, case in ipairs({
     {{type = "FORBIDDEN"}, "github_forbidden"},
     {{extensions = {code = "INSUFFICIENT_SCOPES"}}, "missing_scope"},
+    {{type = "INSUFFICIENT_SCOPES", message = "The 'id' field requires one of the following scopes: ['read:org'], but your token has only been granted the: ['user'] scopes."}, "missing_read_org_scope"},
+    {{type = "INSUFFICIENT_SCOPES", message = "The 'changeUserStatus' field requires one of the following scopes: ['user']"}, "missing_user_scope"},
     {{type = "RATE_LIMITED"}, "rate_limited"},
     {{message = "Resource not accessible by personal access token"}, "github_forbidden"},
     {{type = "private detail", message = "private detail"}, "graphql_error"},

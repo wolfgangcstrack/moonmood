@@ -1,4 +1,5 @@
 local known = {
+  missing_user_scope = true, missing_read_org_scope = true,
   blank_text_rejected = true, missing_scope = true, token_revoked = true,
   token_expired = true, invalid_auth = true, rate_limited = true, invalid_emoji = true,
   github_forbidden = true, github_unprocessable = true, github_validation_failed = true,
