@@ -39,13 +39,6 @@ local function request(operation, payload)
   if scenario == "old" and not writing then
     emoji = phase.id == 0 and "🌕" or "🌑"
   end
-  if operation == "slack_read" or operation == "slack_write" then
-    if writing and scenario == "reject" then
-      return {ok = false, error = "must_clear_both_status_text_and_status_emoji"}
-    end
-    return {ok = true, profile = {status_text = text, status_expiration = 0,
-      status_emoji = writing and payload.profile.status_emoji or ""}}
-  end
   local status = {emoji = emoji, message = text, expiresAt = null,
     organization = null, indicatesLimitedAvailability = scenario == "protected"}
   if writing then return {data = {changeUserStatus = {status = status}}} end

@@ -2,7 +2,7 @@
 
 Let the moon set your status. 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘
 
-Check the moon phase in your terminal or sync its emoji to GitHub or Slack.
+Check the moon phase in your terminal or sync its emoji to your GitHub status.
 
 ![The eight moon phases in ASCII, with light mode on the left and dark mode on the right](moonmood.gif)
 
@@ -24,12 +24,9 @@ Add `--at 1700000000` to use a Unix timestamp instead of the current time.
 
 ## Sync your status
 
-Set `MOON_TOKEN` for your service, then preview with `./moonmood sync github`
-or `./moonmood sync slack`. Add `--apply` to update. Sync needs a POSIX shell
-and curl 8.3+.
+Set `MOON_TOKEN` to your GitHub token, then preview with `./moonmood sync github`.
+Add `--apply` to update. Sync needs a POSIX shell and curl 8.3+.
 
-GitHub keeps your text and skips temporary, busy, or organization-only statuses.
-Slack also skips statuses with text or a non-moon emoji. Slack sync hasn't
-been tested on a live account yet.
+MoonMood keeps your text and skips temporary, busy, or organization-only statuses.
 
 [CLI guide](docs/cli.md) · [Tokens and scheduling](docs/deployment.md) · [Accuracy](docs/accuracy.md)

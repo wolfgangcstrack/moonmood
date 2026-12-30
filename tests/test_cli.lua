@@ -65,19 +65,16 @@ return function(root)
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
       "--next", "--next new", "--next full --next full", "--next full --text", "--svg --next full",
       "--next full --at", "sync github --next full",
-      "--animate --ascii", "--animate --animate", "sync slack --animate",
-      "--ascii --emoji", "--both", "sync github --ascii", "--svg --ascii", "--svg --svg", "sync slack --svg",
+      "--animate --ascii", "--animate --animate", "sync github --animate",
+      "--ascii --emoji", "--both", "sync github --ascii", "--svg --ascii", "--svg --svg", "sync github --svg",
       "--calendar --calendar", "--calendar --svg", "sync github --calendar",
       "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
-      "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
+      "sync github --at 0", "sync github --apply extra", "--apply", "sync github --force"}) do
     check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n" ..
-      "       moonmood sync (github|slack) [--apply]")
+      "       moonmood sync github [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
     check("invalid", "sync github", 2, "github invalid_token", token)
-  end
-  for _, token in ipairs({"ghp_synthetic", "github_pat_synthetic"}) do
-    check("invalid", "sync slack", 2, "slack invalid_token", token)
   end
   local read = "github_read\n"
   local write = read .. read .. "github_write\n"
@@ -94,8 +91,4 @@ return function(root)
   check("exception", apply, 1, read .. "operation_failed")
   check("ambiguous", apply, 1, write .. prefix .. "write_unverified")
   check("denied", apply, 1, write .. prefix .. "github_forbidden")
-  check("empty", "sync slack", 0, "slack_read\nslack " .. phase.emoji .. " would_update")
-  local slack = "slack_read\nslack_read\nslack_write\nslack " .. phase.emoji .. " "
-  check("empty", "sync slack --apply", 0, slack .. "updated")
-  check("reject", "sync slack --apply", 1, slack .. "blank_text_rejected")
 end
