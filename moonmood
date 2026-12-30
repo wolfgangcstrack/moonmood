@@ -9,6 +9,7 @@ package.cpath = ""
 
 local function usage()
   io.stderr:write("Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n",
+    "       --width N: SVG pixels (416-4096) or ASCII/animation columns (48-512)\n",
     "       moonmood sync github [--apply]\n")
   return 2
 end
@@ -16,7 +17,7 @@ end
 local function main()
   local moon = require("moon_phase")
   if arg[1] ~= "sync" then
-    local time, format
+    local time, format, width
     local i = 1
     while i <= #arg do
       local option = arg[i]
@@ -25,6 +26,11 @@ local function main()
         local value = arg[i] or ""
         time = value:match("^%-?%d+$") and tonumber(value)
         if math.type(time) ~= "integer" then return usage() end
+      elseif option == "--width" and not width then
+        i = i + 1
+        local value = arg[i] or ""
+        width = value:match("^%d+$") and tonumber(value)
+        if math.type(width) ~= "integer" then return usage() end
       elseif not format and option == "--next" and arg[i + 1] == "full" then
         format = option
         i = i + 1
@@ -36,6 +42,15 @@ local function main()
       end
       i = i + 1
     end
+    if width then
+      if format == "--svg" then
+        if width < 416 or width > 4096 then return usage() end
+      elseif format == "--ascii" or format == "--animate" then
+        if width < 48 or width > 512 then return usage() end
+      else
+        return usage()
+      end
+    end
     time = time or os.time()
     if format == "--next" then
       print(os.date("!%Y-%m-%dT%H:%M:%SZ", require("next_full")(time)))
@@ -46,13 +61,12 @@ local function main()
     end
     local phase = moon.at(time)
     if format == "--animate" then
-      return require("animate")(phase.degrees)
+      return require("animate")(phase.degrees, time, width)
     elseif format == "--ascii" then
-      print(require("moon_ascii")(phase.degrees))
-      print(moon.illumination(phase.degrees))
+      print(require("terminal_frame")(phase.degrees, time, width))
     elseif format == "--svg" then
       local full = require("next_full")(time)
-      print(require("moon_svg")(phase, full - time, time))
+      print(require("moon_svg")(phase, full - time, time, width))
     elseif format == "--text" then print(phase.name)
     else print(phase.emoji) end
     return 0

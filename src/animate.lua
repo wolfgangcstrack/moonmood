@@ -1,27 +1,28 @@
-local render = require("moon_ascii")
-local illumination = require("moon_phase").illumination
+local render = require("terminal_frame")
 
 -- Read the size from stdout's terminal even when stdin is redirected.
 local terminal = [[
   [ -t 1 ] && [ "$TERM" != dumb ] || exit 1
   (
     set -- $(stty size 2>/dev/null)
-    [ "${1:-0}" -ge 25 ] && [ "${2:-0}" -ge 48 ]
+    [ "${1:-0}" -ge 25 ] && [ "${2:-0}" -ge %d ]
   ) <&1
 ]]
 
-return function(start)
-  if not os.execute(terminal) then
-    print(render(start))
-    print(illumination(start))
+return function(start, time, width)
+  local first = render(start, time, width)
+  if not os.execute(terminal:format(width or 48)) then
+    print(first)
     return 0
   end
 
   -- Stay on the caption row between frames. No terminal modes to restore.
   local steps = 120
   for i = 0, steps do
-    local degrees = i == steps and start or (start + i * 360 / steps) % 360
-    local frame = render(degrees) .. "\n" .. illumination(degrees)
+    local frame = first
+    if i > 0 and i < steps then
+      frame = render((start + i * 360 / steps) % 360, time, width)
+    end
     local rewind = i == 0 and "" or "\r\27[24A"
     assert(io.write(rewind, (frame:gsub("\n", "\27[K\n")), "\27[K"))
     assert(io.flush())

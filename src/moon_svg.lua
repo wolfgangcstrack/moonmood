@@ -2,39 +2,19 @@ local ascii = require("moon_ascii")
 local moon = require("moon_phase")
 local totality = require("totality")
 
-local stars = require("stars")
-local sidereal_month = 27.321661 * 86400
-local epoch = 1800619879 -- anchor the artwork at the January 2027 full moon
-local strip_width = 640
+local starfield = require("starfield")
 
-local function visibility(x, y)
-  local dx = math.abs(x - 208)
-  -- Fade over eight units at the frame and caption, two at the lunar limb.
-  -- Glyph centers sit about five units above their text baselines.
-  local margin = math.min(204 - dx, y - 13, 447 - y, math.max(dx - 144, 409 - y))
-  local radius = math.sqrt(dx * dx + (y - 213)^2)
-  return math.min(1, margin / 8, (radius - 199) / 2)
-end
-
-local function add_stars(svg, time)
-  local cycles = ((time or epoch) - epoch) % sidereal_month / sidereal_month
-  -- Match the precision of the SVG coordinates before computing edge fades.
-  local drift = math.floor(cycles * strip_width * 100 + 0.5) / 100
+local function add_stars(svg, time, width)
   svg[#svg + 1] = '<g class="sky" fill="currentColor" text-anchor="middle" aria-hidden="true">'
-  for _, star in ipairs(stars) do
-    local start, y, glyph, opacity, period, delay = table.unpack(star)
-    local x = (start - drift) % strip_width
-    local fade = visibility(x, y)
-    if fade > 0 then
-      local timing = period and (' class="twinkle" style="animation-duration:%.1fs;animation-delay:%.2fs"')
-        :format(period, delay) or ""
-      local text = ('<text x="%.2f" y="%.2f" opacity="%.2f" font-size="%d"%s>%s</text>')
-        :format(x, y, opacity, glyph == "." and 18 or 17, timing, glyph)
-      -- A separate opacity keeps the twinkle from overriding the edge fade.
-      if fade < 1 then text = ('<g opacity="%.4f">%s</g>'):format(fade, text) end
-      svg[#svg + 1] = text
-    end
-  end
+  starfield(time, width, function(x, y, glyph, opacity, period, delay, fade)
+    local timing = period and (' class="twinkle" style="animation-duration:%.1fs;animation-delay:%.2fs"')
+      :format(period, delay) or ""
+    local text = ('<text x="%.2f" y="%.2f" opacity="%.2f" font-size="%d"%s>%s</text>')
+      :format(x, y, opacity, glyph == "." and 18 or 17, timing, glyph)
+    -- A separate opacity keeps the twinkle from overriding the edge fade.
+    if fade < 1 then text = ('<g opacity="%.4f">%s</g>'):format(fade, text) end
+    svg[#svg + 1] = text
+  end)
   svg[#svg + 1] = "</g>"
 end
 
@@ -66,15 +46,16 @@ local function add_moon(svg, degrees, inverted, eclipse)
   svg[#svg + 1] = "</g>"
 end
 
-return function(phase, seconds_until_full, time)
+return function(phase, seconds_until_full, time, width)
+  width = width or 416
   local eclipse = time and totality(time)
   local name = phase.name:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
   local light = moon.illumination(phase.degrees)
   local remaining = seconds_until_full and countdown(seconds_until_full)
   local height = remaining and 484 or 464
   local svg = {
-    ('<svg xmlns="http://www.w3.org/2000/svg" width="416" height="%d" viewBox="0 0 416 %d" role="img">')
-      :format(height, height),
+    ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img">')
+      :format(width, height, width, height),
     ("<title>%s: %s%s</title>"):format(name, light, remaining and ". " .. remaining or ""),
     [[<style>
   .dark { display: none; }
@@ -98,11 +79,14 @@ return function(phase, seconds_until_full, time)
 </style>]],
     '<g font-family="monospace" font-size="13" style="font-variant-ligatures:none">',
   }
-  add_stars(svg, time)
+  add_stars(svg, time, width)
+  local shift = width == 416 and "" or (' transform="translate(%g 0)"'):format((width - 416) / 2)
+  if shift ~= "" then svg[#svg + 1] = "<g" .. shift .. ">" end
   add_moon(svg, phase.degrees, true, eclipse)
   add_moon(svg, phase.degrees, false, eclipse)
+  if shift ~= "" then svg[#svg + 1] = "</g>" end
   svg[#svg + 1] = "</g>"
-  svg[#svg + 1] = '<g text-anchor="middle" class="caption" font-family="sans-serif">'
+  svg[#svg + 1] = '<g text-anchor="middle" class="caption" font-family="sans-serif"' .. shift .. '>'
   svg[#svg + 1] = ('<text x="208" y="424" font-size="18" font-weight="bold">%s</text>'):format(name)
   svg[#svg + 1] = ('<text x="208" y="447" font-size="15">%s</text>'):format(light)
   if remaining then

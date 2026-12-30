@@ -29,6 +29,11 @@ about seven seconds. Press Ctrl-C to stop early. It uses `stty` and fractional
 `sleep` in an ANSI terminal at least 48 columns by 25 rows. Smaller terminals,
 `TERM=dumb`, and redirected output get one `--ascii` snapshot.
 
+Use `./moonmood --ascii --width 100` or `./moonmood --animate --width 120`
+to center the moon and caption in a starfield. Choose 48–512 columns.
+The stars stay fixed during playback. Animation needs at least the requested
+width; use a width that fits your terminal to avoid wrapping.
+
 On light terminals, dense characters draw the shadow. MoonMood uses this
 shading when `COLORFGBG` reports background 7 or 15 and assumes a dark
 background otherwise. To override it, use `MOONMOOD_THEME=light ./moonmood --ascii`
@@ -52,6 +57,14 @@ until the next full moon. The countdown reflects the time the image was rendered
 
 Use `./moonmood --svg --at 1700000000 > moon.svg` for a repeatable image.
 The timestamp stays out of the SVG.
+
+For a wide profile banner, try `./moonmood --svg --width 1014 > moon.svg`.
+Choose 416–4096 pixels. The canvas grows on both sides of the moon and stays
+484 pixels tall. Embed it at the available README width:
+
+```html
+<img src="moon.svg" alt="Current moon phase" width="100%">
+```
 
 ## Offline checks
 
