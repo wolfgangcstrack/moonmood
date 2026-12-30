@@ -17,6 +17,9 @@ return function(root)
   check("offline", "", 0, phase.emoji, "")
   check("offline", "--emoji", 0, phase.emoji, "")
   check("offline", "--text", 0, phase.name, "")
+  check("offline", "--next full", 0, "2023-11-27T09:19:44Z", "")
+  check("offline", "--next full --at 1700000000", 0, "2023-11-27T09:19:44Z", "")
+  check("offline", "--at -1 --next full", 0, "1970-01-22T13:00:43Z", "")
   local render = require("moon_ascii")
   local svg = require("moon_svg")
   check("offline", "--svg", 0, svg(phase), "")
@@ -29,10 +32,12 @@ return function(root)
   check("offline", "--at -1 --text", 0, past.name, "")
   check("offline", "--at -1 --ascii", 0, render(past.degrees) .. "\n49.6% illuminated (waning)", "")
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
+      "--next", "--next new", "--next full --next full", "--next full --text", "--svg --next full",
+      "--next full --at", "sync github --next full",
       "--ascii --emoji", "--both", "sync github --ascii", "--svg --ascii", "--svg --svg", "sync slack --svg",
       "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
       "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
-    check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii | --svg] [--at UNIX_SECONDS]\n" ..
+    check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii | --svg | --next full] [--at UNIX_SECONDS]\n" ..
       "       moonmood sync (github|slack) [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do

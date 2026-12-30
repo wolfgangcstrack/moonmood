@@ -1,4 +1,5 @@
 local phase = require("moon_phase")
+local next_full = require("next_full")
 
 local function test_display()
   local names = {
@@ -50,6 +51,15 @@ local function check_fixture(root, first, last, expected)
     assert(reference > previous and target == count * 90 % 360, line)
     previous = reference
     assert(phase.at(reference).id == target / 45, line)
+    if target == 180 then
+      local full = next_full(reference - 86400)
+      assert(math.type(full) == "integer" and math.abs(full - reference) < 45 * 60, line)
+      assert(phase.at(full - 1).degrees < 180 and phase.at(full).degrees >= 180)
+      assert(next_full(full - 1) == full)
+      local following = next_full(full)
+      assert(following > full + 28 * 86400 and following < full + 31 * 86400)
+      assert(next_full(full + 1) == following)
+    end
     local minutes = math.abs(crossing(reference, target) - reference) / 60
     local stats = assert(years[os.date("!*t", reference).year], line)
     stats.count = stats.count + 1
@@ -75,6 +85,7 @@ end
 
 return function(root)
   test_display()
+  assert(not pcall(next_full, math.maxinteger))
   check_fixture(root, 2025, 2027, 148)
   check_fixture(root, 2028, 2100, 3612)
 end
