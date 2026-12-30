@@ -6,21 +6,27 @@ local start, finish = 1799353481, 1801929180 -- January and February 2027 new mo
 local frames, seconds = 1000, 40
 local month = 27.321661 * 86400
 local travel = 640 * (finish - start) / month
+local panels = {
+  dark = { y = 46, sky = "#0a1019" },
+  light = { y = 606, sky = "#ffffff" },
+}
 local function put(fmt, ...) io.write(fmt:format(...)) end
 
 print([=[<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1014" height="1120" viewBox="0 0 1014 1120" font-family="monospace">
-<title>A lunar month in dark and light mode</title>
+<title>A lunar month with wispy clouds in dark and light mode</title>
 <style>
 .frame { display:none }
 .still { display:inline }
 .disc { font-size:13.29px; font-variant-ligatures:none; white-space:pre }
 .name { font-size:22px; text-anchor:end }
 .values { font-size:22px }
+.glint { opacity:.6; transform:translateX(90px) }
 @media (prefers-reduced-motion:no-preference) {
   @supports (transition-behavior:allow-discrete) {
     .frame { display:inline; animation:phase 40s steps(1,end) infinite }
+    .glint { animation:moonlight 40s linear infinite }
   }
-  .drift { animation:drift 40s linear infinite }
+  .drift { animation:starDrift 40s linear infinite }
   .out { animation:fade 40s linear infinite }
   .in { animation:appear 40s linear infinite }
   .star { animation:pulse ease-in-out infinite }
@@ -30,7 +36,15 @@ print([=[<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
 @keyframes fade { 0%,94% {opacity:1} 100% {opacity:0} }
 @keyframes appear { 0%,94% {opacity:0} 100% {opacity:1} }
 ]=])
-put("@keyframes drift { to { transform:translateX(-%.4fpx) } }\n", travel)
+put("@keyframes starDrift { to { transform:translateX(-%.4fpx) } }\n", travel)
+-- Sample the light once a second. The clouds drift independently of the cycle.
+print("@keyframes moonlight {")
+for i = 0, seconds do
+  local angle = math.rad(moon.at(start + math.floor((finish-start)*i/seconds)).degrees)
+  put("  %g%% {transform:translateX(%.2fpx);opacity:%.3f}\n",
+    100*i/seconds, 126*math.sin(angle), .74-.26*math.cos(angle))
+end
+print("}")
 print([=[</style>
 <defs>
 <g id="strip" text-anchor="middle" font-size="17">]=])
@@ -56,7 +70,7 @@ print([=[</g>
 <text x="538" y="503">ILLUMINATED</text><text x="810" y="503">NEXT FULL</text>
 </g>
 </defs>]=])
-for i, color in ipairs({"#0a1019","#ffffff"}) do
+for i, color in ipairs({panels.dark.sky, panels.light.sky}) do
   put('<g transform="translate(0 %d)">\n', (i-1)*560)
   put('<rect width="1014" height="560" fill="%s"/>\n', color)
   put('<g fill="%s" transform="translate(0 46)"><g class="drift">', i==1 and "#b7dbff" or "#436381")
@@ -96,4 +110,9 @@ for i=0,frames-1 do
   end
   print("</g>")
 end
+-- One foreground per theme, shared by all 1,000 frames. Start with the
+-- full-brightness gradient; the glint animation sets its position and opacity.
+local overlay = {}
+require("cloud_svg")(overlay, "wisps", nil, 1014, 180, panels)
+print(table.concat(overlay, "\n"))
 print("</svg>")

@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1014" height="1120" viewBox="0 0 1014 1120" font-family="monospace">
-<title>A lunar month in dark and light mode</title>
+<title>A lunar month with wispy clouds in dark and light mode</title>
 <style>
 .frame { display:none }
 .still { display:inline }
 .disc { font-size:13.29px; font-variant-ligatures:none; white-space:pre }
 .name { font-size:22px; text-anchor:end }
 .values { font-size:22px }
+.glint { opacity:.6; transform:translateX(90px) }
 @media (prefers-reduced-motion:no-preference) {
   @supports (transition-behavior:allow-discrete) {
     .frame { display:inline; animation:phase 40s steps(1,end) infinite }
+    .glint { animation:moonlight 40s linear infinite }
   }
-  .drift { animation:drift 40s linear infinite }
+  .drift { animation:starDrift 40s linear infinite }
   .out { animation:fade 40s linear infinite }
   .in { animation:appear 40s linear infinite }
   .star { animation:pulse ease-in-out infinite }
@@ -20,7 +22,50 @@
 @keyframes fade { 0%,94% {opacity:1} 100% {opacity:0} }
 @keyframes appear { 0%,94% {opacity:0} 100% {opacity:1} }
 
-@keyframes drift { to { transform:translateX(-698.3196px) } }
+@keyframes starDrift { to { transform:translateX(-698.3196px) } }
+@keyframes moonlight {
+  0% {transform:translateX(0.00px);opacity:0.480}
+  2.5% {transform:translateX(17.69px);opacity:0.483}
+  5% {transform:translateX(35.04px);opacity:0.490}
+  7.5% {transform:translateX(51.73px);opacity:0.503}
+  10% {transform:translateX(67.45px);opacity:0.520}
+  12.5% {transform:translateX(81.91px);opacity:0.542}
+  15% {transform:translateX(94.81px);opacity:0.569}
+  17.5% {transform:translateX(105.88px);opacity:0.599}
+  20% {transform:translateX(114.82px);opacity:0.633}
+  22.5% {transform:translateX(121.34px);opacity:0.670}
+  25% {transform:translateX(125.13px);opacity:0.710}
+  27.5% {transform:translateX(125.89px);opacity:0.751}
+  30% {transform:translateX(123.36px);opacity:0.793}
+  32.5% {transform:translateX(117.34px);opacity:0.835}
+  35% {transform:translateX(107.76px);opacity:0.875}
+  37.5% {transform:translateX(94.68px);opacity:0.912}
+  40% {transform:translateX(78.36px);opacity:0.944}
+  42.5% {transform:translateX(59.25px);opacity:0.969}
+  45% {transform:translateX(37.99px);opacity:0.988}
+  47.5% {transform:translateX(15.39px);opacity:0.998}
+  50% {transform:translateX(-7.68px);opacity:1.000}
+  52.5% {transform:translateX(-30.32px);opacity:0.992}
+  55% {transform:translateX(-51.69px);opacity:0.977}
+  57.5% {transform:translateX(-71.06px);opacity:0.955}
+  60% {transform:translateX(-87.89px);opacity:0.926}
+  62.5% {transform:translateX(-101.79px);opacity:0.893}
+  65% {transform:translateX(-112.56px);opacity:0.857}
+  67.5% {transform:translateX(-120.14px);opacity:0.818}
+  70% {transform:translateX(-124.57px);opacity:0.779}
+  72.5% {transform:translateX(-126.00px);opacity:0.740}
+  75% {transform:translateX(-124.59px);opacity:0.701}
+  77.5% {transform:translateX(-120.53px);opacity:0.664}
+  80% {transform:translateX(-114.03px);opacity:0.629}
+  82.5% {transform:translateX(-105.28px);opacity:0.597}
+  85% {transform:translateX(-94.49px);opacity:0.568}
+  87.5% {transform:translateX(-81.87px);opacity:0.542}
+  90% {transform:translateX(-67.64px);opacity:0.521}
+  92.5% {transform:translateX(-52.06px);opacity:0.503}
+  95% {transform:translateX(-35.39px);opacity:0.490}
+  97.5% {transform:translateX(-17.93px);opacity:0.483}
+  100% {transform:translateX(0.00px);opacity:0.480}
+}
 </style>
 <defs>
 <g id="strip" text-anchor="middle" font-size="17">
@@ -4222,4 +4267,78 @@
 <g transform="translate(0 0)" fill="#f0f6fc"><text class="name" x="982" y="36">NEW MOON</text><text class="disc" xml:space="preserve"><tspan x="315" y="74">               ..................</tspan><tspan x="315" y="90">           .....                .....</tspan><tspan x="315" y="106">        ....                        ....</tspan><tspan x="315" y="122">      ...                              ...</tspan><tspan x="315" y="138">    ...                                  ...</tspan><tspan x="315" y="154">   ...                                    ...</tspan><tspan x="315" y="170">  ..                                        ..</tspan><tspan x="315" y="186"> ..                                          ..</tspan><tspan x="315" y="202">..                                            ..</tspan><tspan x="315" y="218">..                                            ..</tspan><tspan x="315" y="234">.                                              .</tspan><tspan x="315" y="250">.                                              .</tspan><tspan x="315" y="266">.                                              .</tspan><tspan x="315" y="282">.                                              .</tspan><tspan x="315" y="298">..                                            ..</tspan><tspan x="315" y="314">..                                            ..</tspan><tspan x="315" y="330"> ..                                          ..</tspan><tspan x="315" y="346">  ..                                        ..</tspan><tspan x="315" y="362">   ...                                    ...</tspan><tspan x="315" y="378">    ...                                  ...</tspan><tspan x="315" y="394">      ...                              ...</tspan><tspan x="315" y="410">        ....                        ....</tspan><tspan x="315" y="426">           .....                .....</tspan><tspan x="315" y="442">               ..................</tspan></text><path d="M32 473h949.13" stroke="#3dd5c6" stroke-width="3"/><text class="values" y="537"><tspan x="32">99.9%</tspan><tspan x="286">359.67°</tspan><tspan x="538">0.0%</tspan><tspan x="810">14d 7h</tspan></text></g>
 <g transform="translate(0 560)" fill="#344155"><text class="name" x="982" y="36">NEW MOON</text><text class="disc" xml:space="preserve"><tspan x="315" y="74">               ..*##%@@@@@@%##*..</tspan><tspan x="315" y="90">           .*%@@@@@@@@@@@@@@@@@@@@%*.</tspan><tspan x="315" y="106">        .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.</tspan><tspan x="315" y="122">      .#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.</tspan><tspan x="315" y="138">    .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.</tspan><tspan x="315" y="154">   .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="170">  .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="186"> .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="202">.@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="218">.@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="234">%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%</tspan><tspan x="315" y="250">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</tspan><tspan x="315" y="266">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</tspan><tspan x="315" y="282">%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%</tspan><tspan x="315" y="298">.@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="314">.@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="330"> .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="346">  .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="362">   .@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.</tspan><tspan x="315" y="378">    .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.</tspan><tspan x="315" y="394">      .#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.</tspan><tspan x="315" y="410">        .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.</tspan><tspan x="315" y="426">           .*%@@@@@@@@@@@@@@@@@@@@%*.</tspan><tspan x="315" y="442">               ..*##%@@@@@@%##*..</tspan></text><path d="M32 473h949.13" stroke="#007e78" stroke-width="3"/><text class="values" y="537"><tspan x="32">99.9%</tspan><tspan x="286">359.67°</tspan><tspan x="538">0.0%</tspan><tspan x="810">14d 7h</tspan></text></g>
 </g>
+<style>
+  @keyframes drift { to { transform: translateX(-1280px); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .wind { animation: drift linear infinite; }
+  }
+</style>
+<g transform="translate(0 606)">
+<g class="light" aria-hidden="true"><defs>
+<filter id="light-blur" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="10 6"/></filter>
+<g id="light-bank1-haze" filter="url(#light-blur)">
+<rect x="112" y="79" width="152" height="17" rx="8"/>
+<rect x="48" y="95" width="272" height="17" rx="8"/>
+<rect x="16" y="111" width="352" height="17" rx="8"/>
+<rect x="72" y="127" width="224" height="17" rx="8"/>
+</g><g id="light-bank1-ink">
+<text x="0" y="92" textLength="264" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;...&#160;.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;..</text>
+<text x="0" y="108" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;..&#160;&#160;&#160;.&#160;..,,::,,,..&#160;&#160;..,,:,,..&#160;&#160;&#160;&#160;.</text>
+<text x="0" y="124" textLength="368" lengthAdjust="spacingAndGlyphs">&#160;&#160;.&#160;...,,..,,:::::;;;::::,,::::::,,...&#160;..&#160;&#160;...</text>
+<text x="0" y="140" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'&#160;&#160;''&#160;&#160;''::::,,,''&#160;&#160;&#160;&#160;''&#160;&#160;&#160;'</text>
+</g>
+<g id="light-bank2-haze" filter="url(#light-blur)">
+<rect x="72" y="239" width="176" height="17" rx="8"/>
+<rect x="24" y="255" width="272" height="17" rx="8"/>
+<rect x="8" y="271" width="304" height="17" rx="8"/>
+</g><g id="light-bank2-ink">
+<text x="0" y="252" textLength="248" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;...&#160;&#160;&#160;&#160;&#160;&#160;..,,..&#160;&#160;&#160;.</text>
+<text x="0" y="268" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;..&#160;&#160;..,,:,,,...,,:::::::,,,..&#160;&#160;&#160;..</text>
+<text x="0" y="284" textLength="312" lengthAdjust="spacingAndGlyphs">&#160;.&#160;&#160;''&#160;'':::::,,::;;;::''&#160;&#160;''':,,..&#160;&#160;&#160;.</text>
+</g>
+<radialGradient id="light-silver" gradientUnits="userSpaceOnUse" cx="507.00" cy="208" r="375">
+  <stop stop-color="#6a89a8" stop-opacity="1.00"/>
+  <stop offset=".49" stop-color="#6485a5" stop-opacity="1.00"/>
+  <stop offset="1" stop-color="#6586a5" stop-opacity="0.84"/>
+</radialGradient>
+<g id="light-clouds" font-size="15" font-weight="normal"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#light-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#light-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#light-bank1-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#light-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#light-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#light-bank2-ink"/></g>
+<mask id="light-mask"><use href="#light-clouds" fill="white"/></mask>
+</defs>
+<g fill="#e0ecf7" opacity=".85"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#light-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#light-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#light-bank1-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#light-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#light-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#light-bank2-haze"/></g>
+<use href="#light-clouds" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" opacity=".9"/>
+<g mask="url(#light-mask)"><rect class="glint" x="-126" width="1266" height="404" fill="url(#light-silver)"/></g></g></g>
+<g transform="translate(0 46)">
+<g class="dark" aria-hidden="true"><defs>
+<filter id="dark-blur" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="6 4"/></filter>
+<g id="dark-bank1-haze" filter="url(#dark-blur)">
+<rect x="184" y="79" width="88" height="17" rx="8"/>
+<rect x="104" y="95" width="240" height="17" rx="8"/>
+<rect x="24" y="111" width="384" height="17" rx="8"/>
+<rect x="64" y="127" width="256" height="17" rx="8"/>
+</g><g id="dark-bank1-ink">
+<text x="0" y="92" textLength="272" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;..&#160;&#160;.''`'..</text>
+<text x="0" y="108" textLength="344" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;..-''`&#160;&#160;&#160;&#160;.&#160;.&#160;.&#160;&#160;`''--..&#160;&#160;.</text>
+<text x="0" y="124" textLength="408" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;.&#160;&#160;..---''..&#160;.&#160;&#160;.&#160;:&#160;.&#160;.&#160;&#160;.&#160;.&#160;&#160;&#160;.&#160;&#160;&#160;`''---...&#160;&#160;&#160;.</text>
+<text x="0" y="140" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;...&#160;&#160;..---''`&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;`''--..&#160;&#160;&#160;.</text>
+</g>
+<g id="dark-bank2-haze" filter="url(#dark-blur)">
+<rect x="144" y="239" width="104" height="17" rx="8"/>
+<rect x="56" y="255" width="280" height="17" rx="8"/>
+<rect x="8" y="271" width="328" height="17" rx="8"/>
+</g><g id="dark-bank2-ink">
+<text x="0" y="252" textLength="248" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;..--''`'..</text>
+<text x="0" y="268" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;&#160;..---''`&#160;.&#160;.&#160;&#160;&#160;.&#160;&#160;&#160;`''---..&#160;&#160;&#160;.</text>
+<text x="0" y="284" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;..---''`&#160;&#160;.&#160;&#160;.&#160;.&#160;.&#160;&#160;&#160;&#160;..---...&#160;&#160;&#160;&#160;`''--..</text>
+</g>
+<radialGradient id="dark-silver" gradientUnits="userSpaceOnUse" cx="507.00" cy="208" r="375">
+  <stop stop-color="#edfaff" stop-opacity="1.00"/>
+  <stop offset=".49" stop-color="#bedfff" stop-opacity="1.00"/>
+  <stop offset="1" stop-color="#89add1" stop-opacity="0.84"/>
+</radialGradient>
+<g id="dark-clouds" font-size="15" font-weight="bold"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#dark-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#dark-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#dark-bank1-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#dark-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#dark-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#dark-bank2-ink"/></g>
+<mask id="dark-mask"><use href="#dark-clouds" fill="white"/></mask>
+</defs>
+<g fill="#0a1019" opacity=".85"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#dark-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#dark-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#dark-bank1-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#dark-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#dark-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#dark-bank2-haze"/></g>
+<use href="#dark-clouds" fill="#0a1019" stroke="#0a1019" stroke-width="5" stroke-linejoin="round" opacity=".9"/>
+<g mask="url(#dark-mask)"><rect class="glint" x="-126" width="1266" height="404" fill="url(#dark-silver)"/></g></g></g>
 </svg>
