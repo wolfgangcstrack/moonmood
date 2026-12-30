@@ -3,8 +3,8 @@ return function(root)
   local first = 0
   while arg[first - 1] do first = first - 1 end
   local cmd = quote(arg[first]) .. " -E " .. quote(root .. "tests/cli_driver.lua")
-  local function check(scenario, args, exit, expected, token)
-    local p = assert(io.popen("MOON_TOKEN=" .. quote(token or "synthetic") .. " " ..
+  local function check(scenario, args, exit, expected, token, env)
+    local p = assert(io.popen((env or "") .. " MOON_TOKEN=" .. quote(token or "synthetic") .. " " ..
       cmd .. " " .. scenario .. " " .. quote(root .. "moonmood") .. " " .. args .. " 2>&1"))
     local output = p:read("a")
     local _, why, code = p:close()
@@ -30,6 +30,18 @@ return function(root)
     check("offline", "--svg --at " .. time, 0, svg(moon.at(time), next_full(time) - time, time), "")
   end
   check("offline", "--ascii", 0, render(phase.degrees) .. "\n2.7% illuminated (waxing)", "")
+  local function shading(theme, colors, inverted)
+    local env = "MOONMOOD_THEME=" .. quote(theme) .. " COLORFGBG=" .. quote(colors)
+    check("offline", "--ascii", 0, render(phase.degrees, inverted) .. "\n2.7% illuminated (waxing)", "", env)
+  end
+  shading("", "0;7", true)
+  shading("", "0;default;15", true)
+  shading("", "15;0", false)
+  shading("", "", false)
+  shading("", "0;17", false)
+  shading("dark", "0;15", false)
+  shading("light", "15;0", true)
+  check("offline", "--svg", 0, current, "", "MOONMOOD_THEME=light")
   local past = moon.at(-1)
   check("offline", "--at -1 --svg", 0, svg(past, next_full(-1) + 1), "")
   check("offline", "--at -1", 0, past.emoji, "")
