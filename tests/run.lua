@@ -1,7 +1,7 @@
 local root = arg[0]:match("^(.*[/])tests/run%.lua$") or "./"
 package.path = root .. "src/?.lua;" .. root .. "vendor/?.lua;" .. root .. "tests/?.lua"
 package.cpath = ""
-local files = { "moon_phase", "transport", "github", "slack", "sync", "cli" }
+local files = { "moon_phase", "moon_ascii", "transport", "github", "slack", "sync", "cli" }
 local function run(file)
   local test = assert(loadfile(root .. file))()
   test(root)
