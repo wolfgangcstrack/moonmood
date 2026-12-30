@@ -4,7 +4,7 @@ Let the moon set your status. 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘
 
 Check the moon phase in your terminal or sync its emoji to your GitHub status.
 
-![A lunar cycle against drifting, twinkling stars in light and dark mode. Both panels show the phase name, cycle progress, angle, illumination, and time to the next full moon.](moonmood.gif)
+![A lunar cycle against drifting, twinkling stars in dark mode above light mode. Both panels show the phase name, cycle progress, angle, illumination, and time to the next full moon.](moonmood.svg)
 
 ## Check the phase
 
