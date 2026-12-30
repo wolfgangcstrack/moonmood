@@ -1,5 +1,6 @@
 local width, height = 48, 24
 local shades = ":-=+*#%@"
+local inverse = ".::+**#%@"
 
 -- Stylized lunar seas, in disc coordinates (x, y, radius).
 local seas = {
@@ -16,14 +17,15 @@ local function surface(x, y)
 end
 
 -- Sample each character at 4x4 points to preserve thin crescents.
-local function pixel(col, row, sx, sz)
-  local light, rim = 0, false
+local function pixel(col, row, sx, sz, inverted)
+  local light, area, rim = 0, 0, false
   for j = 0, 3 do
     local y = (row + (j + 0.5) / 4) * 2 / height - 1
     for i = 0, 3 do
       local x = (col + (i + 0.5) / 4) * 2 / width - 1
       local z2 = 1 - x*x - y*y
       if z2 >= 0 then
+        area = area + 1
         if z2 < 0.06 then rim = true end
         -- The surface normal faces the Sun on the lit side.
         local incidence = x*sx + math.sqrt(z2)*sz
@@ -33,19 +35,26 @@ local function pixel(col, row, sx, sz)
       end
     end
   end
+  if inverted then
+    -- Only the shadow inside the disc contributes ink on a light page.
+    if area == 0 then return " " end
+    if area < 8 then return "." end
+    local index = 1 + math.floor((area - light) / 16 * (#inverse - 1) + 0.5)
+    return inverse:sub(index, index)
+  end
   if light == 0 then return rim and "." or " " end
   local index = 1 + math.floor(light / 16 * (#shades - 1) + 0.5)
   return shades:sub(index, index)
 end
 
-local function render(degrees)
+local function render(degrees, inverted)
   local angle = math.rad(degrees % 360)
   local sx, sz = math.sin(angle), -math.cos(angle)
   local lines = {}
   for row = 0, height - 1 do
     local cells = {}
     for col = 0, width - 1 do
-      cells[col + 1] = pixel(col, row, sx, sz)
+      cells[col + 1] = pixel(col, row, sx, sz, inverted)
     end
     lines[row + 1] = table.concat(cells):gsub(" +$", "")
   end
