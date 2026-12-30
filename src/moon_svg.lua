@@ -2,28 +2,38 @@ local ascii = require("moon_ascii")
 local moon = require("moon_phase")
 local totality = require("totality")
 
--- Fixed positions keep the sky still across profile refreshes.
--- Each entry is x, baseline y, glyph, and optional twinkle period in seconds.
-local stars = {
-  {17,23,".",5.7}, {57,53,"+",4.8}, {83,18,"."}, {23,85,"*",6.2},
-  {102,31,"."}, {24,115,"."}, {12,144,".",5.1},
-  {307,17,".",4.6}, {348,34,"*",5.2}, {391,19,"."}, {377,79,"+",6.1},
-  {401,119,".",5.8}, {395,55,"."}, {322,30,"."},
-  {15,298,".",6.6}, {39,336,"."}, {19,371,"+",6.4}, {79,381,"*",5.3},
-  {118,404,"."}, {51,403,".",4.4}, {33,438,"."},
-  {402,283,".",5.5}, {383,323,"*",4.2}, {401,362,"."}, {356,373,"."},
-  {316,397,"+",6.7}, {386,410,".",4.9}, {370,442,"."},
-}
+local stars = require("stars")
+local sidereal_month = 27.321661 * 86400
+local epoch = 1800619879 -- anchor the artwork at the January 2027 full moon
+local strip_width = 640
 
-local function add_stars(svg)
+local function visibility(x, y)
+  local dx = math.abs(x - 208)
+  -- Fade over eight units at the frame and caption, two at the lunar limb.
+  -- Glyph centers sit about five units above their text baselines.
+  local margin = math.min(204 - dx, y - 13, 447 - y, math.max(dx - 144, 409 - y))
+  local radius = math.sqrt(dx * dx + (y - 213)^2)
+  return math.min(1, margin / 8, (radius - 199) / 2)
+end
+
+local function add_stars(svg, time)
+  local cycles = ((time or epoch) - epoch) % sidereal_month / sidereal_month
+  -- Match the precision of the SVG coordinates before computing edge fades.
+  local drift = math.floor(cycles * strip_width * 100 + 0.5) / 100
   svg[#svg + 1] = '<g class="sky" fill="currentColor" text-anchor="middle" aria-hidden="true">'
-  for i, star in ipairs(stars) do
-    local x, y, glyph, period = table.unpack(star)
-    local opacity = glyph == "." and 0.38 + (i % 4) * 0.11 or 0.77
-    local timing = period and (' class="twinkle" style="animation-duration:%.1fs;animation-delay:-%.1fs"')
-      :format(period, i * 0.73) or ""
-    svg[#svg + 1] = ('<text x="%d" y="%d" opacity="%.2f" font-size="%d"%s>%s</text>')
-      :format(x, y, opacity, glyph == "." and 18 or 17, timing, glyph)
+  for _, star in ipairs(stars) do
+    local start, y, glyph, opacity, period, delay = table.unpack(star)
+    local x = (start - drift) % strip_width
+    local fade = visibility(x, y)
+    if fade > 0 then
+      local timing = period and (' class="twinkle" style="animation-duration:%.1fs;animation-delay:%.2fs"')
+        :format(period, delay) or ""
+      local text = ('<text x="%.2f" y="%.2f" opacity="%.2f" font-size="%d"%s>%s</text>')
+        :format(x, y, opacity, glyph == "." and 18 or 17, timing, glyph)
+      -- A separate opacity keeps the twinkle from overriding the edge fade.
+      if fade < 1 then text = ('<g opacity="%.4f">%s</g>'):format(fade, text) end
+      svg[#svg + 1] = text
+    end
   end
   svg[#svg + 1] = "</g>"
 end
@@ -88,7 +98,7 @@ return function(phase, seconds_until_full, time)
 </style>]],
     '<g font-family="monospace" font-size="13" style="font-variant-ligatures:none">',
   }
-  add_stars(svg)
+  add_stars(svg, time)
   add_moon(svg, phase.degrees, true, eclipse)
   add_moon(svg, phase.degrees, false, eclipse)
   svg[#svg + 1] = "</g>"

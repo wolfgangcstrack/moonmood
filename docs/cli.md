@@ -41,8 +41,10 @@ backgrounds, dense characters mark the shadow. In dark mode, they mark
 the lit side. The browser switches between them as the color scheme changes.
 Both turn copper during [total lunar eclipses in 2025–2035](accuracy.md#total-lunar-eclipses).
 
-Some stars twinkle around the moon. They stay still if you prefer reduced
-motion or your viewer doesn't support CSS animation.
+The star pattern shifts left with the render time, repeating every 27.32 days
+(one sidereal month). The stars are decorative. Their positions stay fixed
+within each image, and some twinkle unless you prefer reduced motion or
+your viewer lacks CSS animation support.
 
 A centered caption adapts to the theme and shows the phase name,
 estimated illumination, whether the moon is waxing or waning, and time
