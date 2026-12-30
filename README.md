@@ -21,6 +21,8 @@ Works offline with Lua 5.4 or 5.5.
 side grows on the right when waxing and shrinks on the left when waning.
 Try `--ascii --at 1700000000` for a thin crescent.
 
+![MoonMood’s ASCII moon waxing and waning through a full lunar cycle, with phase angle and estimated illumination](moonmood.gif)
+
 If Lua is installed as `lua5.4`, use `lua5.4 -E moonmood` in place of `./moonmood`.
 
 ## Sync your status
