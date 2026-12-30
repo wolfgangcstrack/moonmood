@@ -18,6 +18,18 @@ the [2025–2100 fixtures](accuracy.md).
 `--calendar` shows each day's phase at noon UTC, with weeks starting on
 Sunday. Try `./moonmood --calendar --at 1706745600` for February 2024.
 
+## Clouds
+
+Use `--clouds wisps` for thin streaks or `--clouds passing` to add larger
+clouds that can cross the moon. Omit `--clouds` for clear skies. The clouds
+are decorative. The same `--at` timestamp repeats the starting pattern.
+Wisps sometimes drift entirely out of a narrow frame.
+
+`--ascii` shows a snapshot. In `./moonmood --animate --clouds passing`,
+clouds drift while the stars stay fixed. Terminal stars still require `--width`.
+In SVGs, clouds drift unless you prefer reduced motion or your viewer lacks
+CSS animation support. Try `./moonmood --svg --clouds passing --width 1014 > moon.svg`.
+
 ## Terminal display
 
 `--ascii` draws a 48-column, 24-row moon from the phase angle. The lit
