@@ -16,8 +16,9 @@ local function artwork(svg, key, y, rows, theme)
   svg[#svg + 1] = "</g>"
 end
 
-local function layer(svg, mode, light, time, width, angle)
+local function layer(svg, mode, light, time, width, angle, panel)
   local theme = light and "light" or "dark"
+  if panel then svg[#svg + 1] = ('<g transform="translate(0 %d)">'):format(panel.y) end
   local haze, ink, previous = {}, {}, nil
   svg[#svg + 1] = ('<g class="%s" aria-hidden="true"><defs>'):format(theme)
   svg[#svg + 1] = ('<filter id="%s-blur" x="-25%%" y="-50%%" width="150%%" height="200%%">' ..
@@ -49,21 +50,27 @@ local function layer(svg, mode, light, time, width, angle)
     light and "#6485a5" or "#bedfff", .44 + .56 * brightness,
     light and "#6586a5" or "#89add1", .52 + .32 * brightness,
     theme, light and "normal" or "bold", table.concat(ink), theme, theme)
-  local sky = light and "#ffffff" or "#0d1117"
+  local sky = panel and panel.sky or (light and "#ffffff" or "#0d1117")
   svg[#svg + 1] = ('<g fill="%s" opacity=".85">%s</g>'):format(light and "#e0ecf7" or sky, table.concat(haze))
   svg[#svg + 1] = ('<use href="#%s-clouds" fill="%s" stroke="%s" stroke-width="%d" stroke-linejoin="round" opacity=".9"/>')
     :format(theme, sky, sky, light and 2 or 5)
-  svg[#svg + 1] = ('<rect width="%d" height="404" mask="url(#%s-mask)" fill="url(#%s-silver)"/></g>')
-    :format(width, theme, theme)
+  if panel then
+    -- Move the light inside the glyph mask, with room for its 126px travel.
+    svg[#svg + 1] = ('<g mask="url(#%s-mask)"><rect class="glint" x="-126" width="%d" height="404" fill="url(#%s-silver)"/></g></g></g>')
+      :format(theme, width + 252, theme)
+  else
+    svg[#svg + 1] = ('<rect width="%d" height="404" mask="url(#%s-mask)" fill="url(#%s-silver)"/></g>')
+      :format(width, theme, theme)
+  end
 end
 
-return function(svg, mode, time, width, degrees)
+return function(svg, mode, time, width, degrees, panels)
   svg[#svg + 1] = [[<style>
   @keyframes drift { to { transform: translateX(-1280px); } }
   @media (prefers-reduced-motion: no-preference) {
     .wind { animation: drift linear infinite; }
   }
 </style>]]
-  layer(svg, mode, true, time, width, math.rad(degrees))
-  layer(svg, mode, false, time, width, math.rad(degrees))
+  layer(svg, mode, true, time, width, math.rad(degrees), panels and panels.light)
+  layer(svg, mode, false, time, width, math.rad(degrees), panels and panels.dark)
 end
