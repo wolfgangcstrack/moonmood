@@ -26,6 +26,9 @@ return function(root)
   local current = svg(phase, next_full(1700000000) - 1700000000)
   check("offline", "--svg", 0, current, "")
   check("offline", "--svg --at 1700000000", 0, current, "")
+  for _, time in ipairs({1772537400, 1772539365}) do
+    check("offline", "--svg --at " .. time, 0, svg(moon.at(time), next_full(time) - time, time), "")
+  end
   check("offline", "--ascii", 0, render(phase.degrees) .. "\n2.7% illuminated (waxing)", "")
   local past = moon.at(-1)
   check("offline", "--at -1 --svg", 0, svg(past, next_full(-1) + 1), "")

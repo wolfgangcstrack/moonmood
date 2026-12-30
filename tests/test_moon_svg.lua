@@ -38,4 +38,23 @@ return function()
   end
   assert(render(moon.at(1700000000)):find(">2.7% illuminated (waxing)</text>", 1, true))
   assert(render(moon.at(-1)):find(">49.6% illuminated (waning)</text>", 1, true))
+
+  -- 2026 Mar 03: partial just before U2 and from U3 onward.
+  phase = moon.at(1772537400)
+  local normal = render(phase)
+  local red = render(phase, nil, 1772537400)
+  assert(render(phase, nil, 1772535865) == normal)
+  assert(render(phase, nil, 1772535866) == red)
+  assert(render(phase, nil, 1772539364) == red)
+  assert(render(phase, nil, 1772539365) == normal)
+  assert(render(phase, nil, 1787890380) == normal) -- 2026 Aug 28 partial eclipse
+  assert(not normal:find("#ad4024") and not normal:find("#ff906b"))
+  for _, svg in ipairs({normal, red}) do
+    assert(svg:find("text { fill: #24292f; }", 1, true))
+    assert(svg:find("@media (prefers-color-scheme: dark) { text { fill: #f0f6fc; } }", 1, true))
+  end
+  assert(red:find(".moon text { fill: #ad4024; }", 1, true))
+  assert(red:find("@media (prefers-color-scheme: dark) { .moon text { fill: #ff906b; } }", 1, true))
+  assert(red:find('<g class="moon" font-family="monospace"', 1, true))
+  assert(red:match('<g text%-anchor="middle".*$') == normal:match('<g text%-anchor="middle".*$'))
 end
