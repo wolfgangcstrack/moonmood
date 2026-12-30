@@ -1,4 +1,36 @@
 local render = require("moon_ascii")
+local frame = require("terminal_frame")
+local illumination = require("moon_phase").illumination
+
+local function sky(degrees, time, width)
+  local offset = (width - 48) // 2
+  local moon = render(degrees):gmatch("[^\n]+")
+  -- Inverted new moon marks every cell sampled inside the disc.
+  local mask = render(0, true):gmatch("[^\n]+")
+  local stars, rows = {}, 0
+  for line in frame(degrees, time, width):gmatch("[^\n]+") do
+    rows = rows + 1
+    assert(#line <= width and line:match("^[ -~]+$") and not line:match(" $"))
+    if rows == 25 then
+      local caption = illumination(degrees)
+      assert(line == (" "):rep((width - #caption) // 2) .. caption)
+    else
+      local image, disc = moon(), mask()
+      for col = 1, width do
+        local i = col - offset
+        local glyph = line:sub(col, col)
+        if i > 0 and i <= #disc and disc:sub(i, i) ~= " " then
+          assert(glyph == image:sub(i, i))
+        elseif glyph ~= " " and glyph ~= "" then
+          assert(glyph:match("^[.*+]$"))
+          stars[#stars + 1] = ("%d:%d:%s"):format(rows, col, glyph)
+        end
+      end
+    end
+  end
+  assert(rows == 25 and #stars > 0)
+  return table.concat(stars, ",")
+end
 
 local function lit(degrees)
   local left, right, rows = 0, 0, 0
@@ -14,6 +46,18 @@ local function lit(degrees)
 end
 
 return function()
+  local time = 1700000000
+  assert(frame(90, time) == render(90) .. "\n" .. illumination(90))
+  for _, width in ipairs({48, 49, 80, 121, 512}) do
+    local stars = sky(0, time, width)
+    assert(sky(90, time, width) == stars)
+    assert(sky(180, time, width) == stars)
+    assert(sky(0, time + 86400, width) ~= stars)
+  end
+  for _, width in ipairs({47, 48.5, 513, "80; exit 0"}) do
+    assert(not pcall(frame, 90, time, width))
+  end
+
   local left, right = lit(0)
   assert(left == 0 and right == 0 and render(0, false):find("%."))
   local full_left, full_right = lit(180)

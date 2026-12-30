@@ -39,6 +39,27 @@ return function()
   local cycle = 27.321661 * 86400
   assert(sky() == sky(epoch))
   assert(sky(epoch + cycle / 2) == sky(epoch - cycle / 2))
+  assert(render(phase, nil, nil, 416) == sample)
+  for _, width in ipairs({417, 960, 1921, 4096}) do
+    local wide = render(phase, 3600, epoch, width)
+    assert(wide:find(('width="%d" height="484" viewBox="0 0 %d 484"'):format(width, width), 1, true))
+    local shift = ('transform="translate(%g 0)"'):format((width - 416) / 2)
+    assert(wide:find('<g ' .. shift .. '>\n<g class="light"', 1, true))
+    assert(wide:find('class="caption" font-family="sans-serif" ' .. shift, 1, true))
+    local left, right = width, 0
+    local middle_left, middle_right = false, false
+    for sx, sy in wide:gmatch('<text x="([%d.]+)" y="([%d.]+)" opacity=') do
+      local x, y = tonumber(sx), tonumber(sy)
+      assert(x > 0 and x < width and (x - width / 2)^2 + (y - 213)^2 > 198.9^2)
+      left, right = math.min(left, x), math.max(right, x)
+      if y > 150 and y < 275 then
+        if x < width / 2 - 204 then middle_left = true end
+        if x > width / 2 + 204 then middle_right = true end
+      end
+    end
+    assert(left < 64 and right > width - 64)
+    if width >= 960 then assert(middle_left and middle_right) end
+  end
   local previous = {}
   for step = 0, 63 do
     local time = epoch + step * cycle / 64

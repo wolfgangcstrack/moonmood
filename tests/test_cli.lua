@@ -30,10 +30,17 @@ return function(root)
   local current = svg(phase, next_full(1700000000) - 1700000000, 1700000000)
   check("offline", "--svg", 0, current, "")
   check("offline", "--svg --at 1700000000", 0, current, "")
+  check("offline", "--width 416 --svg", 0, current, "")
+  check("offline", "--svg --width 960 --at 1700000000", 0,
+    svg(phase, next_full(1700000000) - 1700000000, 1700000000, 960), "")
   for _, time in ipairs({1772537400, 1772539365}) do
     check("offline", "--svg --at " .. time, 0, svg(moon.at(time), next_full(time) - time, time), "")
   end
   check("offline", "--ascii", 0, render(phase.degrees) .. "\n2.7% illuminated (waxing)", "")
+  local wide = require("terminal_frame")(phase.degrees, 1700000000, 120)
+  check("offline", "--ascii --width 120", 0, wide, "")
+  check("offline", "--width 120 --animate", 0, wide, "")
+  check("interrupt", "--animate --width 120", 130, wide:gsub("\n", "\27[K\n") .. "\27[K")
   local function shading(theme, colors, inverted)
     local env = "MOONMOOD_THEME=" .. quote(theme) .. " COLORFGBG=" .. quote(colors)
     check("offline", "--ascii", 0, render(phase.degrees, inverted) .. "\n2.7% illuminated (waxing)", "", env)
@@ -63,6 +70,9 @@ return function(root)
   frames[121] = frames[1]
   check("animate", "--at -1 --animate", 0, table.concat(frames, "\r\27[24A"))
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
+      "--width 100", "--text --width 100", "--calendar --width 100", "sync github --width 100",
+      "--ascii --width", "--animate --width 47", "--ascii --width 513", "--ascii --width 80.5",
+      "--svg --width 415", "--svg --width 4097", "--width 800 --svg --width 800", "--svg --width nan",
       "--next", "--next new", "--next full --next full", "--next full --text", "--svg --next full",
       "--next full --at", "sync github --next full",
       "--animate --ascii", "--animate --animate", "sync github --animate",
@@ -71,6 +81,7 @@ return function(root)
       "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
       "sync github --at 0", "sync github --apply extra", "--apply", "sync github --force"}) do
     check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n" ..
+      "       --width N: SVG pixels (416-4096) or ASCII/animation columns (48-512)\n" ..
       "       moonmood sync github [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
