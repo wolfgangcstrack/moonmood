@@ -30,6 +30,23 @@ return function()
   end
   for id = 0, 7 do assert(seen[id]) end
   local phase = moon.at(1700000000)
+  local sample = render(phase)
+  local sky = assert(sample:match('<g class="sky".-</g>'))
+  assert(sample:match("@media %(prefers%-reduced%-motion: no%-preference%)%s*{%s*%.twinkle"))
+  local count, animated = 0, 0
+  for sx, sy, opacity, attrs in sky:gmatch('<text x="(%d+)" y="(%d+)" opacity="([%d.]+)"([^>]*)>') do
+    local x, y = tonumber(sx), tonumber(sy)
+    count = count + 1
+    assert(tonumber(opacity) > 0) -- visible without animation
+    assert((x - 208)^2 + (y - 208)^2 > 203^2)
+    assert(y < 410 or math.abs(x - 208) > 140)
+    if attrs:find('class="twinkle"', 1, true) then
+      animated = animated + 1
+      assert(attrs:match("animation%-duration:[%d.]+s;animation%-delay:%-[%d.]+s"))
+    end
+  end
+  assert(count == 28 and animated == 16)
+  assert(render(moon.at(1772537400), 3600, 1772537400):find(sky, 1, true))
   assert(not render(phase):find("Next full moon"))
   for seconds, expected in pairs({
     [1] = "less than 1h", [3599] = "less than 1h", [3600] = "1h",
