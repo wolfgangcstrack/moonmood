@@ -27,7 +27,7 @@ estimated illumination, and whether the moon is waxing or waning.
 Use `./moonmood --svg --at 1700000000 > moon.svg` for a repeatable image.
 The timestamp stays out of the SVG.
 
-![MoonMood’s ASCII moon waxing and waning through a full lunar cycle, with phase angle and estimated illumination](moonmood.gif)
+![MoonMood’s ASCII moon cycling through all eight named phases, with phase angle and estimated illumination](moonmood.gif)
 
 If Lua is installed as `lua5.4`, use `lua5.4 -E moonmood` in place of `./moonmood`.
 
