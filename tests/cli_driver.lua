@@ -2,6 +2,19 @@
 local scenario = table.remove(arg, 1)
 arg[0] = table.remove(arg, 1)
 os.time = function() return 1700000000 end
+if scenario == "animate" or scenario == "interrupt" then
+  local first = true
+  os.execute = function(command)
+    if first then
+      first = false
+      assert(command:find("-t 1", 1, true))
+    else
+      assert(command == "exec sleep 0.05")
+      if scenario == "interrupt" then return nil, "signal", 2 end
+    end
+    return true, "exit", 0
+  end
+end
 local null, reads = {}, 0
 local function request(operation, payload)
   io.write(operation, "\n")
