@@ -10,6 +10,7 @@ package.cpath = ""
 local function usage()
   io.stderr:write("Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n",
     "       --width N: SVG pixels (416-4096) or ASCII/animation columns (48-512)\n",
+    "       --clouds wisps|passing: optional for --ascii, --animate, or --svg\n",
     "       moonmood sync github [--apply]\n")
   return 2
 end
@@ -17,7 +18,7 @@ end
 local function main()
   local moon = require("moon_phase")
   if arg[1] ~= "sync" then
-    local time, format, width
+    local time, format, width, clouds
     local i = 1
     while i <= #arg do
       local option = arg[i]
@@ -31,6 +32,10 @@ local function main()
         local value = arg[i] or ""
         width = value:match("^%d+$") and tonumber(value)
         if math.type(width) ~= "integer" then return usage() end
+      elseif option == "--clouds" and not clouds then
+        i = i + 1
+        clouds = arg[i]
+        if clouds ~= "wisps" and clouds ~= "passing" then return usage() end
       elseif not format and option == "--next" and arg[i + 1] == "full" then
         format = option
         i = i + 1
@@ -42,11 +47,11 @@ local function main()
       end
       i = i + 1
     end
-    if width then
+    if width or clouds then
       if format == "--svg" then
-        if width < 416 or width > 4096 then return usage() end
+        if width and (width < 416 or width > 4096) then return usage() end
       elseif format == "--ascii" or format == "--animate" then
-        if width < 48 or width > 512 then return usage() end
+        if width and (width < 48 or width > 512) then return usage() end
       else
         return usage()
       end
@@ -61,12 +66,12 @@ local function main()
     end
     local phase = moon.at(time)
     if format == "--animate" then
-      return require("animate")(phase.degrees, time, width)
+      return require("animate")(phase.degrees, time, width, clouds)
     elseif format == "--ascii" then
-      print(require("terminal_frame")(phase.degrees, time, width))
+      print(require("terminal_frame")(phase.degrees, time, width, clouds))
     elseif format == "--svg" then
       local full = require("next_full")(time)
-      print(require("moon_svg")(phase, full - time, time, width))
+      print(require("moon_svg")(phase, full - time, time, width, clouds))
     elseif format == "--text" then print(phase.name)
     else print(phase.emoji) end
     return 0

@@ -23,6 +23,9 @@ Run offline with Lua 5.4 or 5.5:
 Add `--at 1700000000` to use a Unix timestamp instead of the current time.
 Try `./moonmood --svg --width 1014 > moon.svg` for a wide starfield.
 
+Add `--clouds wisps` or `--clouds passing` to `--ascii`, `--animate`, or
+`--svg` for thin wisps or larger clouds. Clouds are off by default.
+
 ## Sync your status
 
 Set `MOON_TOKEN` to your GitHub token, then preview with `./moonmood sync github`.

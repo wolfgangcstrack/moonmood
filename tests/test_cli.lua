@@ -41,6 +41,16 @@ return function(root)
   check("offline", "--ascii --width 120", 0, wide, "")
   check("offline", "--width 120 --animate", 0, wide, "")
   check("interrupt", "--animate --width 120", 130, wide:gsub("\n", "\27[K\n") .. "\27[K")
+  local terminal = require("terminal_frame")
+  for _, mode in ipairs({"wisps", "passing"}) do
+    local options = "--clouds " .. mode .. " --at 1700000000"
+    check("offline", options .. " --ascii", 0, terminal(phase.degrees, 1700000000, nil, mode), "")
+    local cloudy = terminal(phase.degrees, 1700000000, 120, mode)
+    check("offline", "--animate --width 120 " .. options, 0, cloudy, "")
+    check("interrupt", "--animate " .. options .. " --width 120", 130, cloudy:gsub("\n", "\27[K\n") .. "\27[K")
+    check("offline", "--svg " .. options .. " --width 960", 0,
+      svg(phase, next_full(1700000000) - 1700000000, 1700000000, 960, mode), "")
+  end
   local function shading(theme, colors, inverted)
     local env = "MOONMOOD_THEME=" .. quote(theme) .. " COLORFGBG=" .. quote(colors)
     check("offline", "--ascii", 0, render(phase.degrees, inverted) .. "\n2.7% illuminated (waxing)", "", env)
@@ -69,7 +79,17 @@ return function(root)
   for i = 0, 119 do frames[i + 1] = frame((past.degrees + 3 * i) % 360) end
   frames[121] = frames[1]
   check("animate", "--at -1 --animate", 0, table.concat(frames, "\r\27[24A"))
+  for i = 0, 120 do
+    local degrees = i == 120 and past.degrees or (past.degrees + 3 * i) % 360
+    local text = terminal(degrees, -1, 80, "passing", i / 20)
+    frames[i + 1] = text:gsub("\n", "\27[K\n") .. "\27[K"
+  end
+  check("animate", "--at -1 --animate --width 80 --clouds passing", 0, table.concat(frames, "\r\27[24A"))
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
+      "--ascii --clouds", "--clouds --animate", "--svg --clouds off", "--animate --clouds fog",
+      "--clouds passing --ascii --clouds wisps", "--clouds wisps", "--emoji --clouds passing",
+      "--text --clouds wisps", "--calendar --clouds passing", "--next full --clouds wisps",
+      "sync github --clouds passing",
       "--width 100", "--text --width 100", "--calendar --width 100", "sync github --width 100",
       "--ascii --width", "--animate --width 47", "--ascii --width 513", "--ascii --width 80.5",
       "--svg --width 415", "--svg --width 4097", "--width 800 --svg --width 800", "--svg --width nan",
@@ -82,6 +102,7 @@ return function(root)
       "sync github --at 0", "sync github --apply extra", "--apply", "sync github --force"}) do
     check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n" ..
       "       --width N: SVG pixels (416-4096) or ASCII/animation columns (48-512)\n" ..
+      "       --clouds wisps|passing: optional for --ascii, --animate, or --svg\n" ..
       "       moonmood sync github [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
