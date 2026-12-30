@@ -46,7 +46,7 @@ local function add_moon(svg, degrees, inverted, eclipse)
   svg[#svg + 1] = "</g>"
 end
 
-return function(phase, seconds_until_full, time, width)
+return function(phase, seconds_until_full, time, width, clouds)
   width = width or 416
   local eclipse = time and totality(time)
   local name = phase.name:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
@@ -85,6 +85,7 @@ return function(phase, seconds_until_full, time, width)
   add_moon(svg, phase.degrees, true, eclipse)
   add_moon(svg, phase.degrees, false, eclipse)
   if shift ~= "" then svg[#svg + 1] = "</g>" end
+  if clouds then require("cloud_svg")(svg, clouds, time, width, phase.degrees) end
   svg[#svg + 1] = "</g>"
   svg[#svg + 1] = '<g text-anchor="middle" class="caption" font-family="sans-serif"' .. shift .. '>'
   svg[#svg + 1] = ('<text x="208" y="424" font-size="18" font-weight="bold">%s</text>'):format(name)

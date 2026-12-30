@@ -40,6 +40,35 @@ return function()
   assert(sky() == sky(epoch))
   assert(sky(epoch + cycle / 2) == sky(epoch - cycle / 2))
   assert(render(phase, nil, nil, 416) == sample)
+  assert(not sample:find("wind"))
+  for _, width in ipairs({416, 1014, 4096}) do
+    local clear = render(phase, 3600, epoch, width)
+    for _, mode in ipairs({"wisps", "passing"}) do
+      local svg = render(phase, 3600, epoch, width, mode)
+      assert(svg == render(phase, 3600, epoch, width, mode))
+      assert(svg:match('(<g text%-anchor="middle" class="caption".*)') ==
+        clear:match('(<g text%-anchor="middle" class="caption".*)'))
+      assert(svg:match("@media %(prefers%-reduced%-motion: no%-preference%)%s*{%s*%.wind"))
+      assert(svg:find("translateX(-1280px)", 1, true))
+      local ids = {}
+      for id in svg:gmatch('id="(.-)"') do
+        assert(not ids[id])
+        ids[id] = true
+      end
+      for id in svg:gmatch('href="#(.-)"') do assert(ids[id]) end
+      for _, theme in ipairs({"light", "dark"}) do
+        assert(ids[theme .. "-bank1-ink"] and ids[theme .. "-bank2-ink"])
+        assert((ids[theme .. "-bank3-ink"] == true) == (mode == "passing"))
+        local previous
+        for value in svg:gmatch('x="([%d.%-]+)" href="#' .. theme .. '%-bank1%-ink"') do
+          local x = tonumber(value)
+          if previous then assert(math.abs(x - previous - 1280) < .01) else assert(x <= 0) end
+          previous = x
+        end
+        assert(previous >= width)
+      end
+    end
+  end
   for _, width in ipairs({417, 960, 1921, 4096}) do
     local wide = render(phase, 3600, epoch, width)
     assert(wide:find(('width="%d" height="484" viewBox="0 0 %d 484"'):format(width, width), 1, true))
