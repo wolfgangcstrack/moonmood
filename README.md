@@ -14,6 +14,7 @@ Works offline with Lua 5.4 or 5.5.
 ./moonmood --text                  # Phase name only
 ./moonmood --ascii                 # Shaded moon and estimated illumination
 ./moonmood --svg > moon.svg        # Save the current moon as an image
+./moonmood --calendar              # Current UTC month
 ./moonmood --at 1700000000         # 🌑 (Unix seconds)
 ./moonmood --next full             # Next full moon in UTC
 ./moonmood --next full --at 1700000000  # 2023-11-27T09:19:44Z
@@ -22,6 +23,9 @@ Works offline with Lua 5.4 or 5.5.
 `--next full` finds the first predicted 180° crossing strictly after now
 or `--at`. Estimates were within 45 minutes of USNO full moon times in
 the [2025–2100 fixtures](docs/accuracy.md).
+
+`--calendar` shows each day's phase at noon UTC, with weeks starting on
+Sunday. Try `./moonmood --calendar --at 1706745600` for February 2024.
 
 `--ascii` draws a 48-column, 24-row moon from the phase angle. The lit
 side grows on the right when waxing and shrinks on the left when waning.
