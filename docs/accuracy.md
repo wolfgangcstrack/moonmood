@@ -8,6 +8,23 @@ Each emoji covers 45° of lunar longitude relative to the Sun. 🌕 lasts
 several days, from 157.5° up to 202.5° (exclusive). The astronomical
 full moon occurs at 180°.
 
+## Total lunar eclipses
+
+The SVG uses [ten offline intervals](../src/totality.lua) covering 2025–2035.
+For each total eclipse in Fred Espenak’s NASA/GSFC catalogs for
+[2021–2030](https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html) and
+[2031–2040](https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2031.html)
+within that range, the date links to a map. Under **Eclipse Contacts**,
+U2 starts totality (inclusive) and U3 ends it (exclusive). MoonMood treats
+these predicted UT times as UTC. For example, on
+[March 3, 2026](https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2026Mar03T.pdf)
+the moon turns copper red at 11:04:26 and returns to normal at 12:02:45.
+
+The color follows global totality regardless of local visibility. Partial
+and penumbral phases and dates outside coverage use the normal colors.
+The caption still estimates illumination from phase alone, ignoring Earth’s
+shadow.
+
 ## Model
 
 The [Lua calculator](../src/moon_phase.lua) uses linear J2000 angles,

@@ -1,5 +1,6 @@
 local ascii = require("moon_ascii")
 local moon = require("moon_phase")
+local totality = require("totality")
 
 local function countdown(seconds)
   local hours = seconds // 3600
@@ -8,7 +9,13 @@ local function countdown(seconds)
   return ("Next full moon in %dd %dh"):format(hours // 24, hours % 24)
 end
 
-return function(phase, seconds_until_full)
+local copper = [[
+  .moon text { fill: #ad4024; }
+  @media (prefers-color-scheme: dark) { .moon text { fill: #ff906b; } }
+]]
+
+return function(phase, seconds_until_full, time)
+  local eclipse = time and totality(time)
   local name = phase.name:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
   local light = moon.illumination(phase.degrees)
   local remaining = seconds_until_full and countdown(seconds_until_full)
@@ -20,8 +27,9 @@ return function(phase, seconds_until_full)
     [[<style>
   text { fill: #24292f; }
   @media (prefers-color-scheme: dark) { text { fill: #f0f6fc; } }
-</style>]],
-    '<g font-family="monospace" font-size="13" style="font-variant-ligatures:none">',
+]] .. (eclipse and copper or "") .. "</style>",
+    '<g' .. (eclipse and ' class="moon"' or "") ..
+      ' font-family="monospace" font-size="13" style="font-variant-ligatures:none">',
   }
   -- Each cell is 8 by 16. The ASCII renderer trims trailing spaces.
   local y = 28
