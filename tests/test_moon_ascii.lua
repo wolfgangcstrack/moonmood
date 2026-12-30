@@ -24,6 +24,21 @@ return function()
   assert(left == full_left and right == 0)
   assert(render(-90) == render(270))
 
+  -- In light mode only the shadow should use the densest glyph.
+  for _, degrees in ipairs({0, 90, 180, 270}) do
+    local image = render(degrees, true)
+    assert(image:sub(1, 1) == " ")
+    local row = 0
+    for line in image:gmatch("[^\n]+") do
+      row = row + 1
+      if row == 12 then
+        assert((line:sub(12, 12) == "@") == (degrees == 0 or degrees == 90))
+        assert((line:sub(36, 36) == "@") == (degrees == 0 or degrees == 270))
+      end
+    end
+    assert(row == 24)
+  end
+
   -- All three angles share the same crescent emoji.
   local previous = 0
   for _, degrees in ipairs({30, 45, 60}) do

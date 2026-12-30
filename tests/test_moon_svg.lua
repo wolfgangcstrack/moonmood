@@ -12,14 +12,18 @@ return function()
     assert(not svg:find(tostring(time), 1, true))
     assert(svg:find("prefers-color-scheme: dark", 1, true))
     assert(svg:find('font-family="monospace"', 1, true))
-    local rows = {}
-    for y, width, row in svg:gmatch('<text x="16" y="(%d+)" textLength="(%d+)" lengthAdjust="spacingAndGlyphs">([^<]+)</text>') do
-      assert(not row:find(" "))
-      row = row:gsub("&#160;", " ")
-      assert(tonumber(y) == 28 + #rows * 16 and tonumber(width) == #row * 8)
-      rows[#rows + 1] = row
+    for _, theme in ipairs({"light", "dark"}) do
+      local group = assert(svg:match('<g class="' .. theme .. '".-</g>'))
+      local rows = {}
+      for y, width, row in group:gmatch('<text x="16" y="(%d+)" textLength="(%d+)" lengthAdjust="spacingAndGlyphs">(.-)</text>') do
+        row = row:gsub("<[^>]+>", "")
+        assert(not row:find(" "))
+        row = row:gsub("&#160;", " ")
+        assert(tonumber(y) == 28 + #rows * 16 and tonumber(width) == #row * 8)
+        rows[#rows + 1] = row
+      end
+      assert(#rows == 24 and table.concat(rows, "\n") == ascii(phase.degrees, theme == "light"))
     end
-    assert(#rows == 24 and table.concat(rows, "\n") == ascii(phase.degrees))
     local caption = assert(svg:match('<g text%-anchor="middle".-</g>'))
     assert(caption:find(">" .. phase.name .. "</text>", 1, true))
     assert(caption:find(">" .. moon.illumination(phase.degrees) .. "</text>", 1, true))
@@ -48,13 +52,21 @@ return function()
   assert(render(phase, nil, 1772539364) == red)
   assert(render(phase, nil, 1772539365) == normal)
   assert(render(phase, nil, 1787890380) == normal) -- 2026 Aug 28 partial eclipse
-  assert(not normal:find("#ad4024") and not normal:find("#ff906b"))
+  assert(normal:find('<g class="dark" fill="#f0f6fc"', 1, true))
+  assert(normal:find('<g class="light" fill="#424d5b"', 1, true))
+  assert(red:find('<g class="dark" fill="#ff906b"', 1, true))
+  assert(red:find('<g class="light" fill="#ad4024"', 1, true))
+  assert(not red:find("<tspan"))
   for _, svg in ipairs({normal, red}) do
-    assert(svg:find("text { fill: #24292f; }", 1, true))
-    assert(svg:find("@media (prefers-color-scheme: dark) { text { fill: #f0f6fc; } }", 1, true))
+    assert(svg:match('<g class="light"[^>]*>%s*<circle [^>]*fill="none"'))
+    assert(not svg:match('<g class="dark".-</g>'):find("<circle"))
+    local light, dark = svg:match("<style>(.-)@media %(prefers%-color%-scheme: dark%)(.-)</style>")
+    assert(light:find(".dark { display: none; }", 1, true))
+    assert(light:find(".caption { fill: #24292f; }", 1, true))
+    assert(dark:find(".light { display: none; }", 1, true))
+    assert(dark:find(".dark { display: inline; }", 1, true))
+    assert(dark:find(".caption { fill: #f0f6fc; }", 1, true))
+    assert(svg:find('<g text-anchor="middle" class="caption"', 1, true))
   end
-  assert(red:find(".moon text { fill: #ad4024; }", 1, true))
-  assert(red:find("@media (prefers-color-scheme: dark) { .moon text { fill: #ff906b; } }", 1, true))
-  assert(red:find('<g class="moon" font-family="monospace"', 1, true))
   assert(red:match('<g text%-anchor="middle".*$') == normal:match('<g text%-anchor="middle".*$'))
 end
