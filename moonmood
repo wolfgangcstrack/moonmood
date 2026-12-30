@@ -8,7 +8,7 @@ package.path = root .. "src/?.lua;" .. root .. "vendor/?.lua"
 package.cpath = ""
 
 local function usage()
-  io.stderr:write("Usage: moonmood [--emoji | --text | --ascii | --svg | --next full] [--at UNIX_SECONDS]\n",
+  io.stderr:write("Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n",
     "       moonmood sync (github|slack) [--apply]\n")
   return 2
 end
@@ -29,7 +29,7 @@ local function main()
         format = option
         i = i + 1
       elseif not format and (option == "--emoji" or option == "--text"
-          or option == "--ascii" or option == "--svg") then
+          or option == "--ascii" or option == "--animate" or option == "--svg" or option == "--calendar") then
         format = option
       else
         return usage()
@@ -40,9 +40,14 @@ local function main()
     if format == "--next" then
       print(os.date("!%Y-%m-%dT%H:%M:%SZ", require("next_full")(time)))
       return 0
+    elseif format == "--calendar" then
+      print(require("moon_calendar")(time))
+      return 0
     end
     local phase = moon.at(time)
-    if format == "--ascii" then
+    if format == "--animate" then
+      return require("animate")(phase.degrees)
+    elseif format == "--ascii" then
       print(require("moon_ascii")(phase.degrees))
       print(moon.illumination(phase.degrees))
     elseif format == "--svg" then
