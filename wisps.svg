@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1014" height="484" viewBox="0 0 1014 484" role="img">
+<title>Full Moon: 100.0% illuminated (waning). Next full moon in 29d 10h</title>
+<style>
+  .dark { display: none; }
+  .light { color: #8794a5; }
+  .caption { fill: #24292f; }
+  .sky { color: #436381; }
+  @media (prefers-color-scheme: dark) {
+    .light { display: none; }
+    .dark { display: inline; }
+    .caption { fill: #f0f6fc; }
+    .sky { color: #b7dbff; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .12; filter: none; }
+    40% { opacity: 1; filter: drop-shadow(0 0 1.8px currentColor); }
+    72% { opacity: .38; filter: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .twinkle { animation: twinkle 5s ease-in-out infinite; }
+  }
+</style>
+<g font-family="monospace" font-size="13" style="font-variant-ligatures:none">
+<g class="sky" fill="currentColor" text-anchor="middle" aria-hidden="true">
+<g opacity="0.4438"><text x="322.33" y="16.55" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-7.40s">+</text></g>
+<g opacity="0.4438"><text x="962.33" y="16.55" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-7.40s">+</text></g>
+<text x="124.39" y="260.26" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-3.88s">+</text>
+<text x="764.39" y="260.26" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-3.88s">+</text>
+<g opacity="0.6837"><text x="45.00" y="18.47" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.4s;animation-delay:-6.22s">+</text></g>
+<g opacity="0.6837"><text x="685.00" y="18.47" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.4s;animation-delay:-6.22s">+</text></g>
+<text x="282.00" y="259.53" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.4s;animation-delay:-6.22s">+</text>
+<text x="922.00" y="259.53" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.4s;animation-delay:-6.22s">+</text>
+<g opacity="0.9688"><text x="205.20" y="20.75" opacity="0.49" font-size="18" class="twinkle" style="animation-duration:5.7s;animation-delay:-8.52s">.</text></g>
+<g opacity="0.9688"><text x="845.20" y="20.75" opacity="0.49" font-size="18" class="twinkle" style="animation-duration:5.7s;animation-delay:-8.52s">.</text></g>
+<text x="251.66" y="22.12" opacity="0.60" font-size="18">.</text>
+<text x="891.66" y="22.12" opacity="0.60" font-size="18">.</text>
+<text x="399.29" y="22.70" opacity="0.49" font-size="18">.</text>
+<text x="87.34" y="253.63" opacity="0.60" font-size="18">.</text>
+<text x="727.34" y="253.63" opacity="0.60" font-size="18">.</text>
+<text x="57.03" y="253.51" opacity="0.49" font-size="18">.</text>
+<text x="115.22" y="25.61" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-5.51s">.</text>
+<text x="755.22" y="25.61" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-5.51s">.</text>
+<text x="992.22" y="252.39" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-5.51s">.</text>
+<text x="358.78" y="33.07" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:5.2s;animation-delay:-2.11s">*</text>
+<text x="998.78" y="33.07" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:5.2s;animation-delay:-2.11s">*</text>
+<text x="615.55" y="33.32" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.2s;animation-delay:-1.53s">*</text>
+<text x="212.55" y="244.68" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.2s;animation-delay:-1.53s">*</text>
+<text x="852.55" y="244.68" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.2s;animation-delay:-1.53s">*</text>
+<text x="208.56" y="40.48" opacity="0.38" font-size="18">.</text>
+<text x="848.56" y="40.48" opacity="0.38" font-size="18">.</text>
+<text x="72.15" y="234.84" opacity="0.38" font-size="18">.</text>
+<g opacity="0.1437"><text x="712.15" y="234.84" opacity="0.38" font-size="18">.</text></g>
+<text x="25.36" y="54.35" opacity="0.49" font-size="18">.</text>
+<text x="665.36" y="54.35" opacity="0.49" font-size="18">.</text>
+<text x="262.36" y="223.65" opacity="0.49" font-size="18">.</text>
+<text x="902.36" y="223.65" opacity="0.49" font-size="18">.</text>
+<text x="89.17" y="222.76" opacity="0.49" font-size="18">.</text>
+<text x="729.17" y="222.76" opacity="0.49" font-size="18">.</text>
+<text x="234.49" y="56.14" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:4.8s;animation-delay:-9.48s">+</text>
+<text x="874.49" y="56.14" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:4.8s;animation-delay:-9.48s">+</text>
+<text x="312.25" y="56.83" opacity="0.60" font-size="18">.</text>
+<text x="952.25" y="56.83" opacity="0.60" font-size="18">.</text>
+<text x="139.02" y="218.80" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-1.56s">.</text>
+<text x="779.02" y="218.80" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-1.56s">.</text>
+<text x="121.70" y="59.24" opacity="0.60" font-size="18">.</text>
+<text x="761.70" y="59.24" opacity="0.60" font-size="18">.</text>
+<text x="998.70" y="218.76" opacity="0.60" font-size="18">.</text>
+<text x="352.23" y="60.28" opacity="0.60" font-size="18">.</text>
+<text x="992.23" y="60.28" opacity="0.60" font-size="18">.</text>
+<text x="159.24" y="217.26" opacity="0.60" font-size="18">.</text>
+<text x="799.24" y="217.26" opacity="0.60" font-size="18">.</text>
+<text x="182.55" y="61.99" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.42s">.</text>
+<text x="822.55" y="61.99" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.42s">.</text>
+<text x="69.03" y="64.30" opacity="0.49" font-size="18">.</text>
+<text x="709.03" y="64.30" opacity="0.49" font-size="18">.</text>
+<text x="946.03" y="213.70" opacity="0.49" font-size="18">.</text>
+<text x="273.22" y="70.03" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:6.6s;animation-delay:-6.72s">.</text>
+<text x="913.22" y="70.03" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:6.6s;animation-delay:-6.72s">.</text>
+<text x="176.07" y="207.67" opacity="0.71" font-size="18">.</text>
+<text x="816.07" y="207.67" opacity="0.71" font-size="18">.</text>
+<text x="208.29" y="204.33" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:4.2s;animation-delay:-5.37s">*</text>
+<text x="848.29" y="204.33" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:4.2s;animation-delay:-5.37s">*</text>
+<text x="32.63" y="203.12" opacity="0.60" font-size="18">.</text>
+<text x="156.12" y="81.32" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-6.13s">+</text>
+<text x="796.12" y="81.32" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-6.13s">+</text>
+<text x="218.69" y="81.73" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-6.33s">.</text>
+<text x="858.69" y="81.73" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-6.33s">.</text>
+<text x="31.41" y="82.69" opacity="0.71" font-size="18">.</text>
+<text x="671.41" y="82.69" opacity="0.71" font-size="18">.</text>
+<text x="268.41" y="195.31" opacity="0.71" font-size="18">.</text>
+<text x="908.41" y="195.31" opacity="0.71" font-size="18">.</text>
+<text x="1000.04" y="83.27" opacity="0.49" font-size="18" class="twinkle" style="animation-duration:5.7s;animation-delay:-8.47s">.</text>
+<text x="195.04" y="85.19" opacity="0.60" font-size="18">.</text>
+<text x="835.04" y="85.19" opacity="0.60" font-size="18">.</text>
+<text x="49.12" y="188.80" opacity="0.49" font-size="18">.</text>
+<text x="55.44" y="89.37" opacity="0.49" font-size="18">.</text>
+<text x="695.44" y="89.37" opacity="0.49" font-size="18">.</text>
+<text x="292.44" y="188.63" opacity="0.49" font-size="18">.</text>
+<text x="932.44" y="188.63" opacity="0.49" font-size="18">.</text>
+<text x="274.78" y="90.60" opacity="0.60" font-size="18">.</text>
+<text x="914.78" y="90.60" opacity="0.60" font-size="18">.</text>
+<text x="157.60" y="187.27" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-0.41s">.</text>
+<text x="797.60" y="187.27" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-0.41s">.</text>
+<text x="222.41" y="187.12" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:5.1s;animation-delay:-3.99s">.</text>
+<text x="862.41" y="187.12" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:5.1s;animation-delay:-3.99s">.</text>
+<text x="126.38" y="93.44" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:5.2s;animation-delay:-0.72s">*</text>
+<text x="766.38" y="93.44" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:5.2s;animation-delay:-0.72s">*</text>
+<g opacity="0.8275"><text x="1003.38" y="184.56" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:5.2s;animation-delay:-0.72s">*</text></g>
+<g opacity="0.1275"><text x="5.02" y="184.49" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.4s;animation-delay:-0.90s">+</text></g>
+<g opacity="0.7900"><text x="10.32" y="94.61" opacity="0.38" font-size="18">.</text></g>
+<text x="247.32" y="183.39" opacity="0.38" font-size="18">.</text>
+<text x="887.32" y="183.39" opacity="0.38" font-size="18">.</text>
+<text x="241.27" y="99.17" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-3.65s">.</text>
+<text x="881.27" y="99.17" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-3.65s">.</text>
+<text x="178.09" y="177.30" opacity="0.60" font-size="18">.</text>
+<text x="818.09" y="177.30" opacity="0.60" font-size="18">.</text>
+<text x="102.28" y="171.94" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-2.79s">.</text>
+<text x="742.28" y="171.94" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-2.79s">.</text>
+<text x="62.71" y="171.07" opacity="0.38" font-size="18">.</text>
+<text x="997.68" y="108.63" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.7s;animation-delay:-5.52s">+</text>
+<text x="269.72" y="108.93" opacity="0.49" font-size="18">.</text>
+<text x="909.72" y="108.93" opacity="0.49" font-size="18">.</text>
+<text x="34.42" y="168.94" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:6.6s;animation-delay:-2.91s">.</text>
+<text x="27.04" y="117.51" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-1.15s">.</text>
+<text x="264.04" y="160.49" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-1.15s">.</text>
+<text x="904.04" y="160.49" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-1.15s">.</text>
+<text x="298.35" y="119.12" opacity="0.49" font-size="18">.</text>
+<text x="938.35" y="119.12" opacity="0.49" font-size="18">.</text>
+<g opacity="0.3339"><text x="328.25" y="124.03" opacity="0.49" font-size="18">.</text></g>
+<text x="968.25" y="124.03" opacity="0.49" font-size="18">.</text>
+<text x="47.56" y="124.31" opacity="0.60" font-size="18">.</text>
+<text x="687.56" y="124.31" opacity="0.60" font-size="18">.</text>
+<text x="208.75" y="126.41" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:4.2s;animation-delay:-0.02s">*</text>
+<text x="848.75" y="126.41" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:4.2s;animation-delay:-0.02s">*</text>
+<text x="106.47" y="128.46" opacity="0.71" font-size="18">.</text>
+<text x="746.47" y="128.46" opacity="0.71" font-size="18">.</text>
+<text x="163.25" y="129.56" opacity="0.60" font-size="18">.</text>
+<text x="803.25" y="129.56" opacity="0.60" font-size="18">.</text>
+<text x="81.23" y="132.04" opacity="0.71" font-size="18">.</text>
+<text x="721.23" y="132.04" opacity="0.71" font-size="18">.</text>
+<text x="247.52" y="139.80" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.2s;animation-delay:-3.10s">*</text>
+<text x="887.52" y="139.80" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.2s;animation-delay:-3.10s">*</text>
+<text x="270.25" y="140.39" opacity="0.38" font-size="18">.</text>
+<text x="910.25" y="140.39" opacity="0.38" font-size="18">.</text>
+<text x="42.65" y="145.34" opacity="0.38" font-size="18">.</text>
+<text x="119.99" y="146.41" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-9.62s">.</text>
+<text x="759.99" y="146.41" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-9.62s">.</text>
+<text x="145.09" y="147.16" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-3.13s">.</text>
+<text x="785.09" y="147.16" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-3.13s">.</text>
+<text x="215.70" y="280.98" opacity="0.49" font-size="18">.</text>
+<text x="855.70" y="280.98" opacity="0.49" font-size="18">.</text>
+<text x="169.35" y="281.09" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.6s;animation-delay:-8.23s">.</text>
+<text x="809.35" y="281.09" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.6s;animation-delay:-8.23s">.</text>
+<text x="55.69" y="281.61" opacity="0.60" font-size="18">.</text>
+<g opacity="0.8883"><text x="695.69" y="281.61" opacity="0.60" font-size="18">.</text></g>
+<text x="261.77" y="283.41" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.17s">.</text>
+<text x="901.77" y="283.41" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.17s">.</text>
+<text x="195.48" y="286.84" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-3.83s">.</text>
+<text x="835.48" y="286.84" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-3.83s">.</text>
+<text x="974.13" y="292.08" opacity="0.60" font-size="18">.</text>
+<text x="994.99" y="292.45" opacity="0.49" font-size="18">.</text>
+<text x="37.11" y="298.87" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:5.3s;animation-delay:-8.46s">*</text>
+<text x="307.36" y="302.54" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-6.85s">.</text>
+<text x="947.36" y="302.54" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-6.85s">.</text>
+<text x="145.37" y="306.04" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.4s;animation-delay:-6.81s">+</text>
+<text x="785.37" y="306.04" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.4s;animation-delay:-6.81s">+</text>
+<text x="118.10" y="306.73" opacity="0.49" font-size="18">.</text>
+<text x="758.10" y="306.73" opacity="0.49" font-size="18">.</text>
+<text x="287.40" y="307.63" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:5.1s;animation-delay:-8.67s">.</text>
+<text x="927.40" y="307.63" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:5.1s;animation-delay:-8.67s">.</text>
+<text x="77.43" y="308.59" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.7s;animation-delay:-4.68s">+</text>
+<text x="717.43" y="308.59" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.7s;animation-delay:-4.68s">+</text>
+<text x="178.38" y="314.21" opacity="0.60" font-size="18">.</text>
+<text x="818.38" y="314.21" opacity="0.60" font-size="18">.</text>
+<text x="238.21" y="318.76" opacity="0.49" font-size="18">.</text>
+<text x="878.21" y="318.76" opacity="0.49" font-size="18">.</text>
+<text x="322.09" y="322.43" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-7.29s">.</text>
+<text x="962.09" y="322.43" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-7.29s">.</text>
+<text x="96.70" y="322.48" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-9.98s">+</text>
+<text x="736.70" y="322.48" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-9.98s">+</text>
+<text x="282.15" y="330.93" opacity="0.71" font-size="18">.</text>
+<text x="922.15" y="330.93" opacity="0.71" font-size="18">.</text>
+<text x="33.26" y="339.79" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-2.77s">+</text>
+<text x="673.26" y="339.79" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-2.77s">+</text>
+<text x="94.76" y="342.24" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.6s;animation-delay:-1.13s">.</text>
+<text x="734.76" y="342.24" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.6s;animation-delay:-1.13s">.</text>
+<text x="316.77" y="342.55" opacity="0.71" font-size="18">.</text>
+<text x="956.77" y="342.55" opacity="0.71" font-size="18">.</text>
+<text x="259.46" y="347.14" opacity="0.49" font-size="18">.</text>
+<text x="899.46" y="347.14" opacity="0.49" font-size="18">.</text>
+<text x="283.71" y="352.02" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:6.6s;animation-delay:-3.56s">.</text>
+<text x="923.71" y="352.02" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:6.6s;animation-delay:-3.56s">.</text>
+<text x="137.98" y="353.69" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:6.6s;animation-delay:-9.05s">.</text>
+<text x="777.98" y="353.69" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:6.6s;animation-delay:-9.05s">.</text>
+<text x="34.03" y="363.88" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-7.52s">.</text>
+<text x="674.03" y="363.88" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-7.52s">.</text>
+<text x="309.80" y="369.52" opacity="0.49" font-size="18">.</text>
+<text x="949.80" y="369.52" opacity="0.49" font-size="18">.</text>
+<text x="370.54" y="369.71" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:5.8s;animation-delay:-2.77s">.</text>
+<text x="162.36" y="374.82" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-4.06s">+</text>
+<text x="802.36" y="374.82" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-4.06s">+</text>
+<text x="328.12" y="377.47" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.2s;animation-delay:-1.95s">*</text>
+<text x="968.12" y="377.47" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.2s;animation-delay:-1.95s">*</text>
+<text x="79.72" y="381.65" opacity="0.38" font-size="18">.</text>
+<text x="719.72" y="381.65" opacity="0.38" font-size="18">.</text>
+<g opacity="0.8025"><text x="10.42" y="385.43" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.48s">.</text></g>
+<text x="650.42" y="385.43" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.48s">.</text>
+<text x="119.33" y="387.57" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-4.64s">.</text>
+<text x="759.33" y="387.57" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-4.64s">.</text>
+<text x="401.92" y="389.78" opacity="0.60" font-size="18" class="twinkle" style="animation-duration:5.5s;animation-delay:-5.68s">.</text>
+<text x="275.00" y="394.53" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-2.26s">.</text>
+<text x="915.00" y="394.53" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-2.26s">.</text>
+<text x="361.55" y="396.53" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-3.25s">.</text>
+<text x="1001.55" y="396.53" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-3.25s">.</text>
+<text x="237.76" y="396.77" opacity="0.49" font-size="18">.</text>
+<text x="877.76" y="396.77" opacity="0.49" font-size="18">.</text>
+<text x="169.56" y="401.53" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.6s;animation-delay:-4.66s">.</text>
+<text x="809.56" y="401.53" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.6s;animation-delay:-4.66s">.</text>
+<text x="110.88" y="407.81" opacity="0.71" font-size="18">.</text>
+<text x="750.88" y="407.81" opacity="0.71" font-size="18">.</text>
+<g opacity="0.0538"><text x="612.11" y="408.57" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-1.70s">+</text></g>
+<text x="199.56" y="408.99" opacity="0.60" font-size="18">.</text>
+<text x="839.56" y="408.99" opacity="0.60" font-size="18">.</text>
+<text x="55.97" y="410.58" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-5.47s">.</text>
+<text x="695.97" y="410.58" opacity="0.38" font-size="18" class="twinkle" style="animation-duration:4.4s;animation-delay:-5.47s">.</text>
+<text x="226.91" y="423.30" opacity="0.38" font-size="18">.</text>
+<text x="866.91" y="423.30" opacity="0.38" font-size="18">.</text>
+<text x="253.45" y="423.42" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-1.04s">+</text>
+<text x="893.45" y="423.42" opacity="0.77" font-size="17" class="twinkle" style="animation-duration:6.1s;animation-delay:-1.04s">+</text>
+<g opacity="0.7713"><text x="356.83" y="427.45" opacity="0.49" font-size="18">.</text></g>
+<text x="996.83" y="427.45" opacity="0.49" font-size="18">.</text>
+<text x="26.11" y="430.40" opacity="0.71" font-size="18">.</text>
+<text x="666.11" y="430.40" opacity="0.71" font-size="18">.</text>
+<text x="328.04" y="431.40" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.54s">.</text>
+<text x="968.04" y="431.40" opacity="0.71" font-size="18" class="twinkle" style="animation-duration:4.9s;animation-delay:-3.54s">.</text>
+<text x="100.48" y="433.38" opacity="0.60" font-size="18" class="twinkle" style="animation-duration:5.5s;animation-delay:-0.04s">.</text>
+<text x="740.48" y="433.38" opacity="0.60" font-size="18" class="twinkle" style="animation-duration:5.5s;animation-delay:-0.04s">.</text>
+<g opacity="0.3175"><text x="179.57" y="444.46" opacity="0.49" font-size="18" class="twinkle" style="animation-duration:5.7s;animation-delay:-9.23s">.</text></g>
+<g opacity="0.3175"><text x="819.57" y="444.46" opacity="0.49" font-size="18" class="twinkle" style="animation-duration:5.7s;animation-delay:-9.23s">.</text></g>
+</g>
+<g transform="translate(299 0)">
+<g class="light" fill="#424d5b">
+<circle cx="208" cy="208" r="192" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="1 5" stroke-linecap="round"/>
+<text x="16" y="28" textLength="264" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">..::::::::::::::..</tspan></text>
+<text x="16" y="44" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">.::::::::::::::::::::::::.</tspan></text>
+<text x="16" y="60" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">.::::::::::::::::::::::::::::::.</tspan></text>
+<text x="16" y="76" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">.:::::++</tspan>*****<tspan fill="#69788a">+:::::::::::::::::::::.</tspan></text>
+<text x="16" y="92" textLength="352" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;<tspan fill="#69788a">.::::::</tspan>****<tspan fill="#69788a">+++++++:::::::::::::::::::::.</tspan></text>
+<text x="16" y="108" textLength="360" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;<tspan fill="#69788a">.::::::+</tspan>*<tspan fill="#69788a">+++++++++++:.:++++++::::::::::::.</tspan></text>
+<text x="16" y="124" textLength="368" lengthAdjust="spacingAndGlyphs">&#160;&#160;<tspan fill="#69788a">.+::+++++++++++++++++:.++++++++:::::::::::+.</tspan></text>
+<text x="16" y="140" textLength="376" lengthAdjust="spacingAndGlyphs">&#160;<tspan fill="#69788a">.+:</tspan>*****<tspan fill="#69788a">+++++++++++++:..+++++++++::::::+</tspan>**<tspan fill="#69788a">+:+.</tspan></text>
+<text x="16" y="156" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">.+:</tspan>*****<tspan fill="#69788a">+++++++++++++:....::+++++++++::+</tspan>***<tspan fill="#69788a">+::+.</tspan></text>
+<text x="16" y="172" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">.::</tspan>****<tspan fill="#69788a">+++++++:::::.........:+++++++++:::::::::.</tspan></text>
+<text x="16" y="188" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">::::</tspan>***<tspan fill="#69788a">++++++:...............:+++++++++++:::::::</tspan></text>
+<text x="16" y="204" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">+::+</tspan>**<tspan fill="#69788a">++++::..................:::+::++++++:::::+</tspan></text>
+<text x="16" y="220" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">+::</tspan>***<tspan fill="#69788a">++++:.::::::..................::++:::::::+</tspan></text>
+<text x="16" y="236" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">:::+</tspan>***<tspan fill="#69788a">++:.:++++++:...................::::::::::</tspan></text>
+<text x="16" y="252" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">.::::::::::+++++++:.::...............::::::::::.</tspan></text>
+<text x="16" y="268" textLength="384" lengthAdjust="spacingAndGlyphs"><tspan fill="#69788a">.+:::::::::::++++::++++:............::::::::::+.</tspan></text>
+<text x="16" y="284" textLength="376" lengthAdjust="spacingAndGlyphs">&#160;<tspan fill="#69788a">.+::::::::::.....:++++:...........::::::::::+.</tspan></text>
+<text x="16" y="300" textLength="368" lengthAdjust="spacingAndGlyphs">&#160;&#160;<tspan fill="#69788a">.+:::::::::::....::::..........:::::::::::+.</tspan></text>
+<text x="16" y="316" textLength="360" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;<tspan fill="#69788a">.::::::::::::::............::::::::::::::.</tspan></text>
+<text x="16" y="332" textLength="352" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;<tspan fill="#69788a">.::::::::::::::::::::::::::::::::::::::.</tspan></text>
+<text x="16" y="348" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">.::::::::::::::::::::::::::::::::::.</tspan></text>
+<text x="16" y="364" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">.::::::::::::::::::::::::::::::.</tspan></text>
+<text x="16" y="380" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">.::::::::::::::::::::::::.</tspan></text>
+<text x="16" y="396" textLength="264" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan fill="#69788a">..::::::::::::::..</tspan></text>
+</g>
+<g class="dark" fill="#f0f6fc">
+<text x="16" y="28" textLength="264" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;-==+**######**+==-</text>
+<text x="16" y="44" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;-+*####%%%%%%%%%%%%####*+-</text>
+<text x="16" y="60" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;-+*##%%###%%%%%%%%%%%%%%%%%##*+-</text>
+<text x="16" y="76" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;-+##%##*******#%%%%%%%%%%%%%%%%%##+-</text>
+<text x="16" y="92" textLength="352" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;:+##%%#***********%@@@%%%%%%%%%%%%%%##+:</text>
+<text x="16" y="108" textLength="360" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;-*#%%%%*************%@%#****#%%%%%%%%%%#*-</text>
+<text x="16" y="124" textLength="368" lengthAdjust="spacingAndGlyphs">&#160;&#160;=#####*#*************%@********@%%%%%%%%%##=</text>
+<text x="16" y="140" textLength="376" lengthAdjust="spacingAndGlyphs">&#160;-##******************#@@#*******###%%%#***###-</text>
+<text x="16" y="156" textLength="384" lengthAdjust="spacingAndGlyphs">:*#*****************#%@@@@%##********%%#****%#*:</text>
+<text x="16" y="172" textLength="384" lengthAdjust="spacingAndGlyphs">=##**********#%%%%%@@@@@@@@@%*********%%%%#%%##=</text>
+<text x="16" y="188" textLength="384" lengthAdjust="spacingAndGlyphs">*#%#*********%@@@@@@@@@@@@@@@#***********%%%%%#*</text>
+<text x="16" y="204" textLength="384" lengthAdjust="spacingAndGlyphs">###*******#%@@@@@@@@@@@@@@@@@@%##*##*****#%%%%##</text>
+<text x="16" y="220" textLength="384" lengthAdjust="spacingAndGlyphs">###*******%@%####%@@@@@@@@@@@@@@@@@@%####%%%%%##</text>
+<text x="16" y="236" textLength="384" lengthAdjust="spacingAndGlyphs">*##******#@#******%@@@@@@@@@@@@@@@@@@@@%%%%%%%#*</text>
+<text x="16" y="252" textLength="384" lengthAdjust="spacingAndGlyphs">=##%%##%%%@*******#@%%@@@@@@@@@@@@@@@@%%%%%%%##=</text>
+<text x="16" y="268" textLength="384" lengthAdjust="spacingAndGlyphs">:*#%%%%%%%%%#***#%%****%@@@@@@@@@@@@@%%%%%%%%#*:</text>
+<text x="16" y="284" textLength="376" lengthAdjust="spacingAndGlyphs">&#160;-##%%%%%%%%@@@@@@%****#@@@@@@@@@@@@%%%%%%%%##-</text>
+<text x="16" y="300" textLength="368" lengthAdjust="spacingAndGlyphs">&#160;&#160;=##%%%%%%%%%@@@@@%%%%@@@@@@@@@@@%%%%%%%%%##=</text>
+<text x="16" y="316" textLength="360" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;-*#%%%%%%%%%%@@@@@@@@@@@@@@@@%%%%%%%%%%#*-</text>
+<text x="16" y="332" textLength="352" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;:+##%%%%%%%%%%%%%%@@@@%%%%%%%%%%%%%%##+:</text>
+<text x="16" y="348" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;-+##%%%%%%%%%%%%%%%%%%%%%%%%%%%%##+-</text>
+<text x="16" y="364" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;-+*##%%%%%%%%%%%%%%%%%%%%%%##*+-</text>
+<text x="16" y="380" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;-+*####%%%%%%%%%%%%####*+-</text>
+<text x="16" y="396" textLength="264" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;-==+**######**+==-</text>
+</g>
+</g>
+<style>
+  @keyframes drift { to { transform: translateX(-1280px); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .wind { animation: drift linear infinite; }
+  }
+</style>
+<g class="light" aria-hidden="true"><defs>
+<filter id="light-blur" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="10 6"/></filter>
+<g id="light-bank1-haze" filter="url(#light-blur)">
+<rect x="112" y="79" width="152" height="17" rx="8"/>
+<rect x="48" y="95" width="272" height="17" rx="8"/>
+<rect x="16" y="111" width="352" height="17" rx="8"/>
+<rect x="72" y="127" width="224" height="17" rx="8"/>
+</g><g id="light-bank1-ink">
+<text x="0" y="92" textLength="264" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;...&#160;.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;..</text>
+<text x="0" y="108" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;..&#160;&#160;&#160;.&#160;..,,::,,,..&#160;&#160;..,,:,,..&#160;&#160;&#160;&#160;.</text>
+<text x="0" y="124" textLength="368" lengthAdjust="spacingAndGlyphs">&#160;&#160;.&#160;...,,..,,:::::;;;::::,,::::::,,...&#160;..&#160;&#160;...</text>
+<text x="0" y="140" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'&#160;&#160;''&#160;&#160;''::::,,,''&#160;&#160;&#160;&#160;''&#160;&#160;&#160;'</text>
+</g>
+<g id="light-bank2-haze" filter="url(#light-blur)">
+<rect x="72" y="239" width="176" height="17" rx="8"/>
+<rect x="24" y="255" width="272" height="17" rx="8"/>
+<rect x="8" y="271" width="304" height="17" rx="8"/>
+</g><g id="light-bank2-ink">
+<text x="0" y="252" textLength="248" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;...&#160;&#160;&#160;&#160;&#160;&#160;..,,..&#160;&#160;&#160;.</text>
+<text x="0" y="268" textLength="296" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;..&#160;&#160;..,,:,,,...,,:::::::,,,..&#160;&#160;&#160;..</text>
+<text x="0" y="284" textLength="312" lengthAdjust="spacingAndGlyphs">&#160;.&#160;&#160;''&#160;'':::::,,::;;;::''&#160;&#160;''':,,..&#160;&#160;&#160;.</text>
+</g>
+<radialGradient id="light-silver" gradientUnits="userSpaceOnUse" cx="507.00" cy="208" r="375">
+  <stop stop-color="#6a89a8" stop-opacity="1.00"/>
+  <stop offset=".49" stop-color="#6485a5" stop-opacity="1.00"/>
+  <stop offset="1" stop-color="#6586a5" stop-opacity="0.84"/>
+</radialGradient>
+<g id="light-clouds" font-size="15" font-weight="normal"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#light-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#light-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#light-bank1-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#light-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#light-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#light-bank2-ink"/></g>
+<mask id="light-mask"><use href="#light-clouds" fill="white"/></mask>
+</defs>
+<g fill="#e0ecf7" opacity=".85"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#light-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#light-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#light-bank1-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#light-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#light-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#light-bank2-haze"/></g>
+<use href="#light-clouds" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" opacity=".9"/>
+<rect width="1014" height="404" mask="url(#light-mask)" fill="url(#light-silver)"/></g>
+<g class="dark" aria-hidden="true"><defs>
+<filter id="dark-blur" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="6 4"/></filter>
+<g id="dark-bank1-haze" filter="url(#dark-blur)">
+<rect x="184" y="79" width="88" height="17" rx="8"/>
+<rect x="104" y="95" width="240" height="17" rx="8"/>
+<rect x="24" y="111" width="384" height="17" rx="8"/>
+<rect x="64" y="127" width="256" height="17" rx="8"/>
+</g><g id="dark-bank1-ink">
+<text x="0" y="92" textLength="272" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;..&#160;&#160;.''`'..</text>
+<text x="0" y="108" textLength="344" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;..-''`&#160;&#160;&#160;&#160;.&#160;.&#160;.&#160;&#160;`''--..&#160;&#160;.</text>
+<text x="0" y="124" textLength="408" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;.&#160;&#160;..---''..&#160;.&#160;&#160;.&#160;:&#160;.&#160;.&#160;&#160;.&#160;.&#160;&#160;&#160;.&#160;&#160;&#160;`''---...&#160;&#160;&#160;.</text>
+<text x="0" y="140" textLength="320" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;...&#160;&#160;..---''`&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;`''--..&#160;&#160;&#160;.</text>
+</g>
+<g id="dark-bank2-haze" filter="url(#dark-blur)">
+<rect x="144" y="239" width="104" height="17" rx="8"/>
+<rect x="56" y="255" width="280" height="17" rx="8"/>
+<rect x="8" y="271" width="328" height="17" rx="8"/>
+</g><g id="dark-bank2-ink">
+<text x="0" y="252" textLength="248" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;..--''`'..</text>
+<text x="0" y="268" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;&#160;..---''`&#160;.&#160;.&#160;&#160;&#160;.&#160;&#160;&#160;`''---..&#160;&#160;&#160;.</text>
+<text x="0" y="284" textLength="336" lengthAdjust="spacingAndGlyphs">&#160;..---''`&#160;&#160;.&#160;&#160;.&#160;.&#160;.&#160;&#160;&#160;&#160;..---...&#160;&#160;&#160;&#160;`''--..</text>
+</g>
+<radialGradient id="dark-silver" gradientUnits="userSpaceOnUse" cx="507.00" cy="208" r="375">
+  <stop stop-color="#edfaff" stop-opacity="1.00"/>
+  <stop offset=".49" stop-color="#bedfff" stop-opacity="1.00"/>
+  <stop offset="1" stop-color="#89add1" stop-opacity="0.84"/>
+</radialGradient>
+<g id="dark-clouds" font-size="15" font-weight="bold"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#dark-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#dark-bank1-ink"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#dark-bank1-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#dark-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#dark-bank2-ink"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#dark-bank2-ink"/></g>
+<mask id="dark-mask"><use href="#dark-clouds" fill="white"/></mask>
+</defs>
+<g fill="#0d1117" opacity=".85"><use class="wind" style="animation-duration:113s" opacity=".72" x="-1237.00" href="#dark-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="43.00" href="#dark-bank1-haze"/><use class="wind" style="animation-duration:113s" opacity=".72" x="1323.00" href="#dark-bank1-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="-589.00" href="#dark-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="691.00" href="#dark-bank2-haze"/><use class="wind" style="animation-duration:97s" opacity=".72" x="1971.00" href="#dark-bank2-haze"/></g>
+<use href="#dark-clouds" fill="#0d1117" stroke="#0d1117" stroke-width="5" stroke-linejoin="round" opacity=".9"/>
+<rect width="1014" height="404" mask="url(#dark-mask)" fill="url(#dark-silver)"/></g>
+</g>
+<g text-anchor="middle" class="caption" font-family="sans-serif" transform="translate(299 0)">
+<text x="208" y="424" font-size="18" font-weight="bold">Full Moon</text>
+<text x="208" y="447" font-size="15">100.0% illuminated (waning)</text>
+<text x="208" y="467" font-size="13">Next full moon in 29d 10h</text>
+</g>
+</svg>
