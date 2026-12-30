@@ -12,9 +12,10 @@ return function()
     assert(not svg:find(tostring(time), 1, true))
     assert(svg:find("prefers-color-scheme: dark", 1, true))
     assert(svg:find('font-family="monospace"', 1, true))
-    assert(svg:find('xml:space="preserve"', 1, true) and svg:find("white-space:pre", 1, true))
     local rows = {}
     for y, width, row in svg:gmatch('<text x="16" y="(%d+)" textLength="(%d+)" lengthAdjust="spacingAndGlyphs">([^<]+)</text>') do
+      assert(not row:find(" "))
+      row = row:gsub("&#160;", " ")
       assert(tonumber(y) == 28 + #rows * 16 and tonumber(width) == #row * 8)
       rows[#rows + 1] = row
     end

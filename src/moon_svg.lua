@@ -11,13 +11,13 @@ return function(phase)
   text { fill: #24292f; }
   @media (prefers-color-scheme: dark) { text { fill: #f0f6fc; } }
 </style>]],
-    '<g font-family="monospace" font-size="13" style="white-space:pre;font-variant-ligatures:none" xml:space="preserve">',
+    '<g font-family="monospace" font-size="13" style="font-variant-ligatures:none">',
   }
   -- Each cell is 8 by 16. The ASCII renderer trims trailing spaces.
   local y = 28
   for row in ascii(phase.degrees):gmatch("[^\n]+") do
     svg[#svg + 1] = ('<text x="16" y="%d" textLength="%d" lengthAdjust="spacingAndGlyphs">%s</text>')
-      :format(y, #row * 8, row)
+      :format(y, #row * 8, (row:gsub(" ", "&#160;")))
     y = y + 16
   end
   svg[#svg + 1] = "</g>"
