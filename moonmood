@@ -8,7 +8,7 @@ package.path = root .. "src/?.lua;" .. root .. "vendor/?.lua"
 package.cpath = ""
 
 local function usage()
-  io.stderr:write("Usage: moonmood [--emoji | --text | --ascii | --svg] [--at UNIX_SECONDS]\n",
+  io.stderr:write("Usage: moonmood [--emoji | --text | --ascii | --svg | --next full] [--at UNIX_SECONDS]\n",
     "       moonmood sync (github|slack) [--apply]\n")
   return 2
 end
@@ -25,6 +25,9 @@ local function main()
         local value = arg[i] or ""
         time = value:match("^%-?%d+$") and tonumber(value)
         if math.type(time) ~= "integer" then return usage() end
+      elseif not format and option == "--next" and arg[i + 1] == "full" then
+        format = option
+        i = i + 1
       elseif not format and (option == "--emoji" or option == "--text"
           or option == "--ascii" or option == "--svg") then
         format = option
@@ -33,7 +36,12 @@ local function main()
       end
       i = i + 1
     end
-    local phase = moon.at(time or os.time())
+    time = time or os.time()
+    if format == "--next" then
+      print(os.date("!%Y-%m-%dT%H:%M:%SZ", require("next_full")(time)))
+      return 0
+    end
+    local phase = moon.at(time)
     if format == "--ascii" then
       print(require("moon_ascii")(phase.degrees))
       print(moon.illumination(phase.degrees))
