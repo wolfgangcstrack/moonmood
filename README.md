@@ -4,7 +4,7 @@ Let the moon set your status. 🌑 🌒 🌓 🌔 🌕 🌖 🌗 🌘
 
 Check the moon phase in your terminal or sync its emoji to your GitHub status.
 
-![The eight moon phases in ASCII, with light mode on the left and dark mode on the right](moonmood.gif)
+![A lunar cycle against drifting, twinkling stars in light and dark mode. Both panels show the phase name, cycle progress, angle, illumination, and time to the next full moon.](moonmood.gif)
 
 ## Check the phase
 
@@ -21,6 +21,7 @@ Run offline with Lua 5.4 or 5.5:
 ```
 
 Add `--at 1700000000` to use a Unix timestamp instead of the current time.
+Try `./moonmood --svg --width 1014 > moon.svg` for a wide starfield.
 
 ## Sync your status
 
