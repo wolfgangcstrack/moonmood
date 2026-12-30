@@ -28,7 +28,10 @@ side grows on the right when waxing and shrinks on the left when waning.
 Try `--ascii --at 1700000000` for a thin crescent.
 
 `--svg` draws the same ASCII moon on a transparent background. The text
-adapts to light and dark themes. A centered caption shows the phase name,
+on the moon stays bright and turns copper during a total lunar eclipse.
+Light mode adds a dark disc behind the characters so the lit side stands out.
+
+A centered caption adapts to the theme and shows the phase name,
 estimated illumination, whether the moon is waxing or waning, and time
 until the next full moon. The countdown reflects the time the image was rendered.
 

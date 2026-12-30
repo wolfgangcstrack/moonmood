@@ -48,13 +48,21 @@ return function()
   assert(render(phase, nil, 1772539364) == red)
   assert(render(phase, nil, 1772539365) == normal)
   assert(render(phase, nil, 1787890380) == normal) -- 2026 Aug 28 partial eclipse
-  assert(not normal:find("#ad4024") and not normal:find("#ff906b"))
+  assert(normal:find('<g class="moon" fill="#f0f6fc"', 1, true))
+  assert(red:find('<g class="moon" fill="#ff906b"', 1, true))
   for _, svg in ipairs({normal, red}) do
-    assert(svg:find("text { fill: #24292f; }", 1, true))
-    assert(svg:find("@media (prefers-color-scheme: dark) { text { fill: #f0f6fc; } }", 1, true))
+    local disc = 'cx="208" cy="208" r="192"'
+    assert(svg:find('<clipPath id="disc"><circle ' .. disc .. '/></clipPath>', 1, true))
+    local group = assert(svg:match('<g class="moon".-</g>'))
+    local backing = assert(group:find('<circle ' .. disc .. ' fill="#161b22" stroke="#57606a"', 1, true))
+    assert(backing < group:find("<text"))
+    local light, dark = svg:match("<style>(.-)@media %(prefers%-color%-scheme: dark%)(.-)</style>")
+    assert(light:find(".moon { clip-path: url(#disc); }", 1, true))
+    assert(light:find(".caption { fill: #24292f; }", 1, true))
+    assert(dark:find(".moon { clip-path: none; }", 1, true))
+    assert(dark:find(".moon circle { display: none; }", 1, true))
+    assert(dark:find(".caption { fill: #f0f6fc; }", 1, true))
+    assert(svg:find('<g text-anchor="middle" class="caption"', 1, true))
   end
-  assert(red:find(".moon text { fill: #ad4024; }", 1, true))
-  assert(red:find("@media (prefers-color-scheme: dark) { .moon text { fill: #ff906b; } }", 1, true))
-  assert(red:find('<g class="moon" font-family="monospace"', 1, true))
   assert(red:match('<g text%-anchor="middle".*$') == normal:match('<g text%-anchor="middle".*$'))
 end
