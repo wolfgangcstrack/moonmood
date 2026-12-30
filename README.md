@@ -54,7 +54,7 @@ until the next full moon. The countdown reflects the time the image was rendered
 Use `./moonmood --svg --at 1700000000 > moon.svg` for a repeatable image.
 The timestamp stays out of the SVG.
 
-![MoonMood’s ASCII moon cycling through all eight named phases, with phase angle and estimated illumination](moonmood.gif)
+![ASCII moons in light mode (left) and dark mode (right) cycle through all eight phases in sync, showing phase names, angles, and estimated illumination](moonmood.gif)
 
 If Lua is installed as `lua5.4`, use `lua5.4 -E moonmood` in place of `./moonmood`.
 
