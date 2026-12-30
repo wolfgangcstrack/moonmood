@@ -15,22 +15,20 @@ return function(root)
   local moon = require("moon_phase")
   local phase = moon.at(1700000000)
   check("offline", "", 0, phase.emoji, "")
-  check("offline", "--both", 0, phase.emoji .. " " .. phase.name, "")
   check("offline", "--emoji", 0, phase.emoji, "")
   check("offline", "--text", 0, phase.name, "")
   local render = require("moon_ascii")
   check("offline", "--ascii", 0, render(phase.degrees) .. "\n2.7% illuminated (waxing)", "")
   local past = moon.at(-1)
   check("offline", "--at -1", 0, past.emoji, "")
-  check("offline", "--at -1 --both", 0, past.emoji .. " " .. past.name, "")
   check("offline", "--emoji --at -1", 0, past.emoji, "")
   check("offline", "--at -1 --text", 0, past.name, "")
   check("offline", "--at -1 --ascii", 0, render(past.degrees) .. "\n49.6% illuminated (waning)", "")
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
-      "--ascii --emoji", "--both --ascii", "sync github --ascii",
+      "--ascii --emoji", "--both", "sync github --ascii",
       "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
       "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
-    check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --both | --ascii] [--at UNIX_SECONDS]\n" ..
+    check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii] [--at UNIX_SECONDS]\n" ..
       "       moonmood sync (github|slack) [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do

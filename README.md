@@ -12,9 +12,8 @@ Works offline with Lua 5.4 or 5.5.
 ```sh
 ./moonmood                         # Emoji only
 ./moonmood --text                  # Phase name only
-./moonmood --both                  # Emoji and name
 ./moonmood --ascii                 # Shaded moon and estimated illumination
-./moonmood --both --at 1700000000  # 🌑 New Moon (Unix seconds)
+./moonmood --at 1700000000         # 🌑 (Unix seconds)
 ```
 
 `--ascii` draws a 48-column, 24-row moon from the phase angle. The lit
