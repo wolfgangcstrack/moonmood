@@ -31,22 +31,41 @@ return function()
   for id = 0, 7 do assert(seen[id]) end
   local phase = moon.at(1700000000)
   local sample = render(phase)
-  local sky = assert(sample:match('<g class="sky".-</g>'))
-  assert(sample:match("@media %(prefers%-reduced%-motion: no%-preference%)%s*{%s*%.twinkle"))
-  local count, animated = 0, 0
-  for sx, sy, opacity, attrs in sky:gmatch('<text x="(%d+)" y="(%d+)" opacity="([%d.]+)"([^>]*)>') do
-    local x, y = tonumber(sx), tonumber(sy)
-    count = count + 1
-    assert(tonumber(opacity) > 0) -- visible without animation
-    assert((x - 208)^2 + (y - 208)^2 > 203^2)
-    assert(y < 410 or math.abs(x - 208) > 140)
-    if attrs:find('class="twinkle"', 1, true) then
-      animated = animated + 1
-      assert(attrs:match("animation%-duration:[%d.]+s;animation%-delay:%-[%d.]+s"))
-    end
+  local function sky(time)
+    return assert(render(phase, nil, time):match('(<g class="sky".-)<g class="light"'))
   end
-  assert(count == 28 and animated == 16)
-  assert(render(moon.at(1772537400), 3600, 1772537400):find(sky, 1, true))
+  assert(sample:match("@media %(prefers%-reduced%-motion: no%-preference%)%s*{%s*%.twinkle"))
+  local epoch = 1800619879
+  local cycle = 27.321661 * 86400
+  assert(sky() == sky(epoch))
+  assert(sky(epoch + cycle / 2) == sky(epoch - cycle / 2))
+  local previous = {}
+  for step = 0, 63 do
+    local time = epoch + step * cycle / 64
+    local field = sky(time)
+    assert(field == sky(time))
+    local count, animated, moved = 0, 0, 0
+    local positions = {}
+    for sx, sy, opacity, attrs in field:gmatch('<text x="([%d.%-]+)" y="([%d.%-]+)" opacity="([%d.]+)"([^>]*)>') do
+      local x, y = tonumber(sx), tonumber(sy)
+      count = count + 1
+      assert(tonumber(opacity) > 0) -- visible without animation
+      assert(x >= 0 and x <= 416 and y >= 0 and y <= 464)
+      assert((x - 208)^2 + (y - 213)^2 > 198.9^2)
+      assert(y < 409 or math.abs(x - 208) >= 144)
+      if attrs:find('class="twinkle"', 1, true) then
+        animated = animated + 1
+        assert(attrs:match("animation%-duration:[%d.]+s;animation%-delay:%-[%d.]+s"))
+      end
+      -- A 64th of the cycle moves surviving stars 10 units left.
+      if previous[y] and math.abs(previous[y] - x - 10) < 0.11 then moved = moved + 1 end
+      positions[y] = x
+    end
+    assert(count >= 24 and count <= 34, count)
+    assert(animated / count >= 0.48 and animated / count <= 0.67, animated / count)
+    assert(step == 0 or moved >= 10, moved)
+    previous = positions
+  end
   assert(not render(phase):find("Next full moon"))
   for seconds, expected in pairs({
     [1] = "less than 1h", [3599] = "less than 1h", [3600] = "1h",
@@ -62,13 +81,16 @@ return function()
 
   -- 2026 Mar 03: partial just before U2 and from U3 onward.
   phase = moon.at(1772537400)
-  local normal = render(phase)
-  local red = render(phase, nil, 1772537400)
-  assert(render(phase, nil, 1772535865) == normal)
-  assert(render(phase, nil, 1772535866) == red)
-  assert(render(phase, nil, 1772539364) == red)
-  assert(render(phase, nil, 1772539365) == normal)
-  assert(render(phase, nil, 1787890380) == normal) -- 2026 Aug 28 partial eclipse
+  local function without_sky(time)
+    return (render(phase, nil, time):gsub('<g class="sky".-<g class="light"', '<g class="light"'))
+  end
+  local normal = without_sky()
+  local red = without_sky(1772537400)
+  assert(without_sky(1772535865) == normal)
+  assert(without_sky(1772535866) == red)
+  assert(without_sky(1772539364) == red)
+  assert(without_sky(1772539365) == normal)
+  assert(without_sky(1787890380) == normal) -- 2026 Aug 28 partial eclipse
   assert(normal:find('<g class="dark" fill="#f0f6fc"', 1, true))
   assert(normal:find('<g class="light" fill="#424d5b"', 1, true))
   assert(red:find('<g class="dark" fill="#ff906b"', 1, true))
