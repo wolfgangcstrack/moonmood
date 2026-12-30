@@ -13,12 +13,19 @@ Works offline with Lua 5.4 or 5.5.
 ./moonmood                         # Emoji only
 ./moonmood --text                  # Phase name only
 ./moonmood --ascii                 # Shaded moon and estimated illumination
+./moonmood --svg > moon.svg        # Save the current moon as an image
 ./moonmood --at 1700000000         # 🌑 (Unix seconds)
 ```
 
 `--ascii` draws a 48-column, 24-row moon from the phase angle. The lit
 side grows on the right when waxing and shrinks on the left when waning.
 Try `--ascii --at 1700000000` for a thin crescent.
+
+`--svg` draws the same ASCII moon on a transparent background. The text
+adapts to light and dark themes. A centered caption shows the phase name,
+estimated illumination, and whether the moon is waxing or waning.
+Use `./moonmood --svg --at 1700000000 > moon.svg` for a repeatable image.
+The timestamp stays out of the SVG.
 
 ![MoonMood’s ASCII moon waxing and waning through a full lunar cycle, with phase angle and estimated illumination](moonmood.gif)
 

@@ -14,6 +14,11 @@ local function sin(degrees)
   return math.sin(math.rad(degrees))
 end
 
+function moon_phase.illumination(degrees)
+  local lit = 50 * (1 - math.cos(math.rad(degrees)))
+  return ("%.1f%% illuminated (%s)"):format(lit, degrees < 180 and "waxing" or "waning")
+end
+
 -- Truncated longitude series; see docs/accuracy.md for scope and sources.
 function moon_phase.at(unix_seconds)
   local d = unix_seconds / 86400 - 10957.5
