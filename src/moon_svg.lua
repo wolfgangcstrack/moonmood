@@ -2,6 +2,32 @@ local ascii = require("moon_ascii")
 local moon = require("moon_phase")
 local totality = require("totality")
 
+-- Fixed positions keep the sky still across profile refreshes.
+-- Each entry is x, baseline y, glyph, and optional twinkle period in seconds.
+local stars = {
+  {17,23,".",5.7}, {57,53,"+",4.8}, {83,18,"."}, {23,85,"*",6.2},
+  {102,31,"."}, {24,115,"."}, {12,144,".",5.1},
+  {307,17,".",4.6}, {348,34,"*",5.2}, {391,19,"."}, {377,79,"+",6.1},
+  {401,119,".",5.8}, {395,55,"."}, {322,30,"."},
+  {15,298,".",6.6}, {39,336,"."}, {19,371,"+",6.4}, {79,381,"*",5.3},
+  {118,404,"."}, {51,403,".",4.4}, {33,438,"."},
+  {402,283,".",5.5}, {383,323,"*",4.2}, {401,362,"."}, {356,373,"."},
+  {316,397,"+",6.7}, {386,410,".",4.9}, {370,442,"."},
+}
+
+local function add_stars(svg)
+  svg[#svg + 1] = '<g class="sky" fill="currentColor" text-anchor="middle" aria-hidden="true">'
+  for i, star in ipairs(stars) do
+    local x, y, glyph, period = table.unpack(star)
+    local opacity = glyph == "." and 0.38 + (i % 4) * 0.11 or 0.77
+    local timing = period and (' class="twinkle" style="animation-duration:%.1fs;animation-delay:-%.1fs"')
+      :format(period, i * 0.73) or ""
+    svg[#svg + 1] = ('<text x="%d" y="%d" opacity="%.2f" font-size="%d"%s>%s</text>')
+      :format(x, y, opacity, glyph == "." and 18 or 17, timing, glyph)
+  end
+  svg[#svg + 1] = "</g>"
+end
+
 local function countdown(seconds)
   local hours = seconds // 3600
   if hours == 0 then return "Next full moon in less than 1h" end
@@ -44,14 +70,25 @@ return function(phase, seconds_until_full, time)
   .dark { display: none; }
   .light { color: #8794a5; }
   .caption { fill: #24292f; }
+  .sky { color: #436381; }
   @media (prefers-color-scheme: dark) {
     .light { display: none; }
     .dark { display: inline; }
     .caption { fill: #f0f6fc; }
+    .sky { color: #b7dbff; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .12; filter: none; }
+    40% { opacity: 1; filter: drop-shadow(0 0 1.8px currentColor); }
+    72% { opacity: .38; filter: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .twinkle { animation: twinkle 5s ease-in-out infinite; }
   }
 </style>]],
     '<g font-family="monospace" font-size="13" style="font-variant-ligatures:none">',
   }
+  add_stars(svg)
   add_moon(svg, phase.degrees, true, eclipse)
   add_moon(svg, phase.degrees, false, eclipse)
   svg[#svg + 1] = "</g>"
