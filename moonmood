@@ -8,7 +8,7 @@ package.path = root .. "src/?.lua;" .. root .. "vendor/?.lua"
 package.cpath = ""
 
 local function usage()
-  io.stderr:write("Usage: moonmood [--emoji | --text | --both] [--at UNIX_SECONDS]\n",
+  io.stderr:write("Usage: moonmood [--emoji | --text | --both | --ascii] [--at UNIX_SECONDS]\n",
     "       moonmood sync (github|slack) [--apply]\n")
   return 2
 end
@@ -25,7 +25,8 @@ local function main()
         local value = arg[i] or ""
         time = value:match("^%-?%d+$") and tonumber(value)
         if math.type(time) ~= "integer" then return usage() end
-      elseif (option == "--emoji" or option == "--text" or option == "--both") and not format then
+      elseif not format and (option == "--emoji" or option == "--text"
+          or option == "--both" or option == "--ascii") then
         format = option
       else
         return usage()
@@ -33,7 +34,11 @@ local function main()
       i = i + 1
     end
     local phase = moon.at(time or os.time())
-    if format == "--both" then print(phase.emoji .. " " .. phase.name)
+    if format == "--ascii" then
+      print(require("moon_ascii")(phase.degrees))
+      local lit = 50 * (1 - math.cos(math.rad(phase.degrees)))
+      print(("%.1f%% illuminated (%s)"):format(lit, phase.degrees < 180 and "waxing" or "waning"))
+    elseif format == "--both" then print(phase.emoji .. " " .. phase.name)
     elseif format == "--text" then print(phase.name)
     else print(phase.emoji) end
     return 0
