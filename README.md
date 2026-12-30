@@ -13,7 +13,9 @@ Works offline with Lua 5.4 or 5.5.
 ./moonmood                         # Emoji only
 ./moonmood --text                  # Phase name only
 ./moonmood --ascii                 # Shaded moon and estimated illumination
+./moonmood --animate               # Watch one lunar cycle
 ./moonmood --svg > moon.svg        # Save the current moon as an image
+./moonmood --calendar              # Current UTC month
 ./moonmood --at 1700000000         # 🌑 (Unix seconds)
 ./moonmood --next full             # Next full moon in UTC
 ./moonmood --next full --at 1700000000  # 2023-11-27T09:19:44Z
@@ -23,14 +25,22 @@ Works offline with Lua 5.4 or 5.5.
 or `--at`. Estimates were within 45 minutes of USNO full moon times in
 the [2025–2100 fixtures](docs/accuracy.md).
 
+`--calendar` shows each day's phase at noon UTC, with weeks starting on
+Sunday. Try `./moonmood --calendar --at 1706745600` for February 2024.
+
 `--ascii` draws a 48-column, 24-row moon from the phase angle. The lit
 side grows on the right when waxing and shrinks on the left when waning.
 Try `--ascii --at 1700000000` for a thin crescent.
 
+`--animate` starts at the current phase (or `--at`) and returns to it in
+about seven seconds. Press Ctrl-C to stop early. It uses `stty` and fractional
+`sleep` in an ANSI terminal at least 48 columns by 25 rows. Smaller terminals,
+`TERM=dumb`, and redirected output get one `--ascii` snapshot.
+
 On light terminals, dense characters draw the shadow. MoonMood uses this
 shading when `COLORFGBG` reports background 7 or 15 and assumes a dark
 background otherwise. To override it, use `MOONMOOD_THEME=light ./moonmood --ascii`
-or set `MOONMOOD_THEME=dark`. The output stays plain text.
+or set `MOONMOOD_THEME=dark`. Both `--ascii` and `--animate` use this setting.
 
 `--svg` includes two transparent ASCII renderings in one image. On light
 backgrounds, dense characters mark the shadow. In dark mode, they mark
