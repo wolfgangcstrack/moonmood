@@ -45,7 +45,9 @@ local function main()
     if format == "--ascii" then
       print(require("moon_ascii")(phase.degrees))
       print(moon.illumination(phase.degrees))
-    elseif format == "--svg" then print(require("moon_svg")(phase))
+    elseif format == "--svg" then
+      local full = require("next_full")(time)
+      print(require("moon_svg")(phase, full - time))
     elseif format == "--text" then print(phase.name)
     else print(phase.emoji) end
     return 0
