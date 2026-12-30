@@ -29,7 +29,9 @@ Try `--ascii --at 1700000000` for a thin crescent.
 
 `--svg` draws the same ASCII moon on a transparent background. The text
 adapts to light and dark themes. A centered caption shows the phase name,
-estimated illumination, and whether the moon is waxing or waning.
+estimated illumination, whether the moon is waxing or waning, and time
+until the next full moon. The countdown reflects the time the image was rendered.
+
 Use `./moonmood --svg --at 1700000000 > moon.svg` for a repeatable image.
 The timestamp stays out of the SVG.
 

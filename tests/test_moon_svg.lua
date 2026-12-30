@@ -25,6 +25,17 @@ return function()
     assert(caption:find(">" .. moon.illumination(phase.degrees) .. "</text>", 1, true))
   end
   for id = 0, 7 do assert(seen[id]) end
+  local phase = moon.at(1700000000)
+  assert(not render(phase):find("Next full moon"))
+  for seconds, expected in pairs({
+    [1] = "less than 1h", [3599] = "less than 1h", [3600] = "1h",
+    [86399] = "23h", [86400] = "1d 0h", [93599] = "1d 1h",
+  }) do
+    local svg = render(phase, seconds)
+    local text = "Next full moon in " .. expected
+    assert(svg:find(text .. "</title>", 1, true))
+    assert(svg:find(">" .. text .. "</text>", 1, true))
+  end
   assert(render(moon.at(1700000000)):find(">2.7% illuminated (waxing)</text>", 1, true))
   assert(render(moon.at(-1)):find(">49.6% illuminated (waning)</text>", 1, true))
 end
