@@ -47,17 +47,9 @@ local function pixel(col, row, sx, sz, inverted)
   return shades:sub(index, index)
 end
 
-local function light_terminal()
-  local theme = os.getenv("MOONMOOD_THEME")
-  if theme == "light" or theme == "dark" then return theme == "light" end
-  -- COLORFGBG ends in the background index, sometimes after a middle field.
-  local background = (os.getenv("COLORFGBG") or ""):match(";(%d+)$")
-  return background == "7" or background == "15"
-end
-
 local function render(degrees, inverted)
   -- SVG supplies both variants explicitly, independent of the terminal.
-  if inverted == nil then inverted = light_terminal() end
+  if inverted == nil then inverted = require("light_terminal")() end
   local angle = math.rad(degrees % 360)
   local sx, sz = math.sin(angle), -math.cos(angle)
   local lines = {}

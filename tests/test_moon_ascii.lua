@@ -32,6 +32,27 @@ local function sky(degrees, time, width)
   return table.concat(stars, ",")
 end
 
+local function cloud_overlay()
+  local original = package.loaded.clouds
+  local moon, light = render(180), require("light_terminal")()
+  local expected = {}
+  for line in moon:gmatch("[^\n]+") do expected[#expected + 1] = line end
+  expected[12] = expected[12]:sub(1, 21) .. "~ ~" .. expected[12]:sub(25)
+  expected[24] = "xy" .. expected[24]:sub(3) .. (" "):rep(47 - #expected[24]) .. "z"
+  expected[25] = illumination(180)
+
+  package.loaded.clouds = function(mode, inverted, time, pixels, elapsed, emit)
+    assert(mode == "wisps" and inverted == light and time == nil)
+    assert(pixels == 384 and elapsed == 0)
+    emit(19 * 8 + 5, 11, {" ~ ~"})
+    emit(-10, 23, {"axy", "below"})
+    emit(47 * 8, 23, {"zz"})
+  end
+  local actual = frame(180, nil, nil, "wisps")
+  package.loaded.clouds = original
+  assert(actual == table.concat(expected, "\n"))
+end
+
 local function lit(degrees)
   local left, right, rows = 0, 0, 0
   for line in render(degrees, false):gmatch("[^\n]+") do
@@ -48,6 +69,14 @@ end
 return function()
   local time = 1700000000
   assert(frame(90, time) == render(90) .. "\n" .. illumination(90))
+  cloud_overlay()
+  local clear = frame(180, time, 126)
+  for _, mode in ipairs({"wisps", "passing"}) do
+    local first = frame(180, time, 126, mode)
+    assert(first ~= clear and first == frame(180, time, 126, mode, 0))
+    assert(first ~= frame(180, time, 126, mode, 6))
+    assert(first:match("[^\n]+$") == clear:match("[^\n]+$"))
+  end
   for _, width in ipairs({48, 49, 80, 121, 512}) do
     local stars = sky(0, time, width)
     assert(sky(90, time, width) == stars)

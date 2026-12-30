@@ -9,8 +9,8 @@ local terminal = [[
   ) <&1
 ]]
 
-return function(start, time, width)
-  local first = render(start, time, width)
+return function(start, time, width, clouds)
+  local first = render(start, time, width, clouds, 0)
   if not os.execute(terminal:format(width or 48)) then
     print(first)
     return 0
@@ -20,8 +20,9 @@ return function(start, time, width)
   local steps = 120
   for i = 0, steps do
     local frame = first
-    if i > 0 and i < steps then
-      frame = render((start + i * 360 / steps) % 360, time, width)
+    if i > 0 and (i < steps or clouds) then
+      local degrees = i == steps and start or (start + i * 360 / steps) % 360
+      frame = render(degrees, time, width, clouds, i * 6 / steps)
     end
     local rewind = i == 0 and "" or "\r\27[24A"
     assert(io.write(rewind, (frame:gsub("\n", "\27[K\n")), "\27[K"))
