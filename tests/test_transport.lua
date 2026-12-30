@@ -35,8 +35,7 @@ return function(root)
       assert(ok and text == "", text)
     end
     run("invalid_token")
-    run("invalid_token", "github_pat_synthetic")
-    run("wrong_service", "xoxp-synthetic")
+    run("invalid_token", "xoxp-synthetic")
     for _, token in ipairs({ "", "synthetic\nbad", "synthetic\rbad" }) do run("invalid_token", token) end
     run("curl_version", "synthetic", "8.2.1")
     run("curl_version", "synthetic", "unknown")

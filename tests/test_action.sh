@@ -33,21 +33,18 @@ end
 caller = load_yaml("examples/private-workflow.yml")
 raise unless caller.fetch("on").keys == ["workflow_dispatch"] && caller.fetch("permissions") == {}
 raise if caller.key?("env")
-secrets = {"github" => "MOON_GITHUB_TOKEN", "slack" => "SLACK_USER_TOKEN"}
-raise unless caller.fetch("jobs").keys.sort == secrets.keys
-secrets.each do |platform, secret|
-  job = caller.fetch("jobs").fetch(platform)
-  raise if job.key?("needs") || job.key?("env")
-  raise unless job["runs-on"] == "ubuntu-24.04" && job["timeout-minutes"] == 5
-  raise unless job["concurrency"] == {"group"=>"moonmood-#{platform}", "cancel-in-progress"=>false}
-  setup, sync = job.fetch("steps")
-  raise unless job["steps"].size == 2 && !setup.key?("env") && !setup.key?("uses")
-  raise if setup.fetch("run").include?("secrets")
-  raise unless setup["run"].include?("lua5.4") && setup["run"].include?("ge 8.3.0")
-  raise unless sync.fetch("uses").end_with?("/moonmood@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA")
-  raise unless sync["with"] == {"platform"=>platform, "apply"=>"false"}
-  raise unless sync["env"] == {"MOON_TOKEN"=>'${{ secrets.' + secret + ' }}'}
-end
+raise unless caller.fetch("jobs").keys == ["github"]
+job = caller.fetch("jobs").fetch("github")
+raise if job.key?("needs") || job.key?("env")
+raise unless job["runs-on"] == "ubuntu-24.04" && job["timeout-minutes"] == 5
+raise unless job["concurrency"] == {"group"=>"moonmood-github", "cancel-in-progress"=>false}
+setup, sync = job.fetch("steps")
+raise unless job["steps"].size == 2 && !setup.key?("env") && !setup.key?("uses")
+raise if setup.fetch("run").include?("secrets")
+raise unless setup["run"].include?("lua5.4") && setup["run"].include?("ge 8.3.0")
+raise unless sync.fetch("uses").end_with?("/moonmood@REPLACE_WITH_REVIEWED_40_CHARACTER_COMMIT_SHA")
+raise unless sync["with"] == {"platform"=>"github", "apply"=>"false"}
+raise unless sync["env"] == {"MOON_TOKEN"=>'${{ secrets.MOON_GITHUB_TOKEN }}'}
 RUBY
 
 export ACTION_DIR="$tmp/action with spaces"
@@ -69,20 +66,19 @@ check() {
     exit 1
   fi
 }
-for platform in github slack; do
-  check "$platform" "$(cat "$tmp/default")" 0 "sync $platform"
-  check "$platform" true 0 "sync $platform --apply"
-done
+check github "$(cat "$tmp/default")" 0 'sync github'
+check github true 0 'sync github --apply'
+check other true 2 'Invalid platform'
 check github false 1 'sync github' 1
 check '' true 2 'Invalid platform'
 check 'github --apply' false 2 'Invalid platform'
 check "\$(touch injected)" false 2 'Invalid platform'
-check slack '' 2 'Invalid apply'
-check slack TRUE 2 'Invalid apply'
-check slack $'true\ntouch injected' 2 'Invalid apply'
+check github '' 2 'Invalid apply'
+check github TRUE 2 'Invalid apply'
+check github $'true\ntouch injected' 2 'Invalid apply'
 [[ ! -e injected && ! -e "$ACTION_DIR/injected" ]]
 
-# Run the composite step through the real CLI, adapters and JSON transport.
+# Run the composite step through the real CLI, GitHub adapter and JSON transport.
 # Only the fixture can resolve as curl in this PATH.
 mkdir "$tmp/bin"
 ln -s "$(command -v lua5.4)" "$tmp/bin/lua5.4"
@@ -90,16 +86,10 @@ ln -s "$(command -v mktemp)" "$tmp/bin/mktemp"
 cp "$root/tests/fixtures/transport/curl" "$tmp/bin/curl"
 chmod 700 "$tmp/bin/curl"
 echo '{"data":{"viewer":{"status":null}}}' > "$tmp/1.body"
-echo '{"ok":true,"profile":{"status_text":"private","status_emoji":"","status_expiration":0}}' > "$tmp/2.body"
-for platform in github slack; do
-  result=$(PATH="$tmp/bin" FAKE_CURL_DIR="$tmp" ACTION_DIR="$root" \
-    PLATFORM="$platform" APPLY=false /bin/bash -eo pipefail "$tmp/step" 2>&1)
-  case "$platform" in
-    github) [[ "$result" == "github "*' would_update' ]] ;;
-    slack) [[ "$result" == "slack "*' protected' ]] ;;
-  esac
-done
-[[ -f "$tmp/1.payload" && -f "$tmp/2.args" && ! -e "$tmp/3.args" ]]
+result=$(PATH="$tmp/bin" FAKE_CURL_DIR="$tmp" ACTION_DIR="$root" \
+  PLATFORM=github APPLY=false /bin/bash -eo pipefail "$tmp/step" 2>&1)
+[[ "$result" == "github "*' would_update' ]]
+[[ -f "$tmp/1.payload" && ! -e "$tmp/2.args" ]]
 for marker in ';' '?'; do
   ln -s "$root" "$tmp/path${marker}test"
   status=0

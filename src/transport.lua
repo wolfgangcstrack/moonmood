@@ -2,12 +2,7 @@ local json = require("dkjson")
 local valid_token = require("credentials")
 local transport = { null = json.null }
 
-local endpoints = {
-  github_read = "https://api.github.com/graphql",
-  github_write = "https://api.github.com/graphql",
-  slack_read = "https://slack.com/api/users.profile.get",
-  slack_write = "https://slack.com/api/users.profile.set",
-}
+local endpoint = "https://api.github.com/graphql"
 
 -- dkjson accepts comments, missing separators, duplicate keys and non-JSON
 -- escapes. Enforce the wire grammar here and use dkjson for scalar decoding.
@@ -90,7 +85,7 @@ local curl = [[curl --disable --silent --proto '=https' --max-redirs 0 --connect
   .. [[--user-agent MoonMood/1 --variable %MOON_TOKEN --expand-header 'Authorization: Bearer {{MOON_TOKEN}}' ]]
   .. [[--write-out '\n%{http_code}' ]]
 
-local function send(directory, payload, url)
+local function send(directory, payload)
   local quoted = "'" .. directory:gsub("'", "'\\''") .. "'"
   -- io.open inherits the caller's umask, so create the file privately first.
   assert(os.execute("(umask 077 && : > " .. quoted .. "/request.json) 2>/dev/null"))
@@ -99,39 +94,28 @@ local function send(directory, payload, url)
   local closed = file:close()
   assert(written and closed)
   return capture("cd " .. quoted .. " 2>/dev/null && " .. curl
-    .. [[--request POST --header 'Content-Type: application/json' --data-binary @request.json ]] .. url)
+    .. [[--request POST --header 'Content-Type: application/json' --data-binary @request.json ]] .. endpoint)
 end
 
-local function post(payload, url)
+local function post(payload)
   local path = capture([[umask 077 && mktemp -d "${TMPDIR:-/tmp}/moon.XXXXXXXXXX"]])
   if not path then return nil end
   local directory = path:gsub("\n$", "")
-  local ok, response, exit = pcall(send, directory, payload, url)
+  local ok, response, exit = pcall(send, directory, payload)
   os.remove(directory .. "/request.json")
   if not os.remove(directory) or not ok then return nil end
   return response, exit
 end
 
 function transport.request(operation, payload)
-  local url = endpoints[operation]
-  if not url then return nil, "invalid_operation" end
-  local token = os.getenv("MOON_TOKEN")
-  if not valid_token(operation:match("^(%a+)_"), token) then return nil, "invalid_token" end
-  local encoded
-  if operation == "slack_read" then
-    if payload ~= nil then return nil, "invalid_payload" end
-  else
-    local ok, body = pcall(json.encode, payload)
-    if not ok or body:sub(1, 1) ~= "{" or not utf8.len(body) then return nil, "invalid_payload" end
-    encoded = body
+  if operation ~= "github_read" and operation ~= "github_write" then
+    return nil, "invalid_operation"
   end
+  if not valid_token(os.getenv("MOON_TOKEN")) then return nil, "invalid_token" end
+  local encoded, body = pcall(json.encode, payload)
+  if not encoded or body:sub(1, 1) ~= "{" or not utf8.len(body) then return nil, "invalid_payload" end
   if not supported() then return nil, "curl_version" end
-  local output, exit
-  if encoded then
-    output, exit = post(encoded, url)
-  else
-    output, exit = capture(curl .. "--request GET " .. url)
-  end
+  local output, exit = post(body)
   if not output then return nil, exit == 28 and "timeout" or "curl_error" end
   local status = output:match("\n(%d%d%d)$")
   if status == "401" then return nil, "invalid_auth" end

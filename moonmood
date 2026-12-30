@@ -9,7 +9,7 @@ package.cpath = ""
 
 local function usage()
   io.stderr:write("Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n",
-    "       moonmood sync (github|slack) [--apply]\n")
+    "       moonmood sync github [--apply]\n")
   return 2
 end
 
@@ -58,21 +58,20 @@ local function main()
     return 0
   end
 
-  local platform = arg[2]
-  if (platform ~= "github" and platform ~= "slack")
+  if arg[2] ~= "github"
       or not (#arg == 2 or (#arg == 3 and arg[3] == "--apply")) then
     return usage()
   end
   local token = os.getenv("MOON_TOKEN")
-  if not require("credentials")(platform, token) then
-    io.stderr:write(platform .. " invalid_token\n")
+  if not require("credentials")(token) then
+    io.stderr:write("github invalid_token\n")
     return 2
   end
   local phase = moon.at(os.time())
   local sync = require("sync")
-  local ok, outcome = sync(require(platform), require("transport"), phase, arg[3] == "--apply")
+  local ok, outcome = sync(require("github"), require("transport"), phase, arg[3] == "--apply")
   local stream = ok and io.stdout or io.stderr
-  stream:write(platform, " ", phase.emoji, " ", outcome, "\n")
+  stream:write("github ", phase.emoji, " ", outcome, "\n")
   return ok and 0 or 1
 end
 

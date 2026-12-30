@@ -2,7 +2,7 @@ name: MoonMood
 description: Preview or update a personal moon status on Ubuntu 24.04 with Lua 5.4 and curl 8.3+
 inputs:
   platform:
-    description: github or slack
+    description: Set to github
     required: true
   apply:
     description: Set to true to allow eligible status updates
@@ -20,7 +20,7 @@ runs:
       run: |
         set -eu
         case "$PLATFORM" in
-          github|slack) ;;
+          github) ;;
           *) echo 'Invalid platform' >&2; exit 2 ;;
         esac
         set -- sync "$PLATFORM"
