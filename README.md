@@ -27,6 +27,11 @@ the [2025–2100 fixtures](docs/accuracy.md).
 side grows on the right when waxing and shrinks on the left when waning.
 Try `--ascii --at 1700000000` for a thin crescent.
 
+On light terminals, dense characters draw the shadow. MoonMood uses this
+shading when `COLORFGBG` reports background 7 or 15 and assumes a dark
+background otherwise. To override it, use `MOONMOOD_THEME=light ./moonmood --ascii`
+or set `MOONMOOD_THEME=dark`. The output stays plain text.
+
 `--svg` includes two transparent ASCII renderings in one image. On light
 backgrounds, dense characters mark the shadow. In dark mode, they mark
 the lit side. The browser switches between them as the color scheme changes.

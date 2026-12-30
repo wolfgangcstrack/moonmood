@@ -2,7 +2,7 @@ local render = require("moon_ascii")
 
 local function lit(degrees)
   local left, right, rows = 0, 0, 0
-  for line in render(degrees):gmatch("[^\n]+") do
+  for line in render(degrees, false):gmatch("[^\n]+") do
     rows = rows + 1
     assert(#line <= 48 and line:match("^[ -~]+$") and not line:match(" $"))
     for col in line:gmatch("()[^ .]") do
@@ -15,7 +15,7 @@ end
 
 return function()
   local left, right = lit(0)
-  assert(left == 0 and right == 0 and render(0):find("%."))
+  assert(left == 0 and right == 0 and render(0, false):find("%."))
   local full_left, full_right = lit(180)
   assert(full_left == full_right and full_left > 440)
   left, right = lit(90)
