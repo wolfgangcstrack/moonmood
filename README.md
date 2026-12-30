@@ -13,6 +13,7 @@ Works offline with Lua 5.4 or 5.5.
 ./moonmood                         # Emoji only
 ./moonmood --text                  # Phase name only
 ./moonmood --ascii                 # Shaded moon and estimated illumination
+./moonmood --animate               # Watch one lunar cycle
 ./moonmood --svg > moon.svg        # Save the current moon as an image
 ./moonmood --calendar              # Current UTC month
 ./moonmood --at 1700000000         # 🌑 (Unix seconds)
@@ -30,6 +31,11 @@ Sunday. Try `./moonmood --calendar --at 1706745600` for February 2024.
 `--ascii` draws a 48-column, 24-row moon from the phase angle. The lit
 side grows on the right when waxing and shrinks on the left when waning.
 Try `--ascii --at 1700000000` for a thin crescent.
+
+`--animate` starts at the current phase (or `--at`) and returns to it in
+about seven seconds. Press Ctrl-C to stop early. It uses `stty` and fractional
+`sleep` in an ANSI terminal at least 48 columns by 25 rows. Smaller terminals,
+`TERM=dumb`, and redirected output get one `--ascii` snapshot.
 
 `--svg` draws the same ASCII moon on a transparent background. The text
 adapts to light and dark themes. A centered caption shows the phase name,

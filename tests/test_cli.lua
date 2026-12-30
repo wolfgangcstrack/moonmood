@@ -35,14 +35,25 @@ return function(root)
   check("offline", "--emoji --at -1", 0, past.emoji, "")
   check("offline", "--at -1 --text", 0, past.name, "")
   check("offline", "--at -1 --ascii", 0, render(past.degrees) .. "\n49.6% illuminated (waning)", "")
+  check("offline", "--animate --at -1", 0, render(past.degrees) .. "\n49.6% illuminated (waning)", "")
+  local function frame(degrees)
+    local text = render(degrees) .. "\n" .. moon.illumination(degrees)
+    return text:gsub("\n", "\27[K\n") .. "\27[K"
+  end
+  check("interrupt", "--animate", 130, frame(phase.degrees))
+  local frames = {}
+  for i = 0, 119 do frames[i + 1] = frame((past.degrees + 3 * i) % 360) end
+  frames[121] = frames[1]
+  check("animate", "--at -1 --animate", 0, table.concat(frames, "\r\27[24A"))
   for _, args in ipairs({"--at", "--at nan", "--at 1.2", "sync", "sync discord",
       "--next", "--next new", "--next full --next full", "--next full --text", "--svg --next full",
       "--next full --at", "sync github --next full",
+      "--animate --ascii", "--animate --animate", "sync slack --animate",
       "--ascii --emoji", "--both", "sync github --ascii", "--svg --ascii", "--svg --svg", "sync slack --svg",
       "--calendar --calendar", "--calendar --svg", "sync github --calendar",
       "--emoji --text", "--text --text", "--at 0 --at 1", "sync github --emoji",
       "sync github --at 0", "sync slack --apply extra", "--apply", "sync github --force"}) do
-    check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n" ..
+    check("invalid", args, 2, "Usage: moonmood [--emoji | --text | --ascii | --animate | --svg | --calendar | --next full] [--at UNIX_SECONDS]\n" ..
       "       moonmood sync (github|slack) [--apply]")
   end
   for _, token in ipairs({"", "synthetic\nheader", " ", "xoxp-synthetic", "xoxe.xoxp-synthetic"}) do
