@@ -30,7 +30,7 @@ local function layer(svg, mode, light, time, width, angle, panel)
       previous = id
     end
     local copy = ('<use class="wind" style="animation-duration:%ds" opacity="%s" x="%.2f" href="#%s-')
-      :format(period, faint and ".72" or "1", x, key)
+      :format(panel and panel.periods[id] or period, faint and ".72" or "1", x, key)
     haze[#haze + 1] = copy .. 'haze"/>'
     ink[#ink + 1] = copy .. 'ink"/>'
   end, true)

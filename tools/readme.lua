@@ -6,9 +6,11 @@ local start, finish = 1799353481, 1801929180 -- January and February 2027 new mo
 local frames, seconds = 1000, 40
 local month = 27.321661 * 86400
 local travel = 640 * (finish - start) / month
+-- Both wisp banks complete whole passes within the 40-second cycle.
+local periods = { 10, 8 }
 local panels = {
-  dark = { y = 46, sky = "#0a1019" },
-  light = { y = 606, sky = "#ffffff" },
+  dark = { y = 46, sky = "#0a1019", periods = periods },
+  light = { y = 606, sky = "#ffffff", periods = periods },
 }
 local function put(fmt, ...) io.write(fmt:format(...)) end
 
@@ -30,6 +32,12 @@ print([=[<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/
   .out { animation:fade 40s linear infinite }
   .in { animation:appear 40s linear infinite }
   .star { animation:pulse ease-in-out infinite }
+  .weather { animation:cover 40s ease-in-out infinite }
+}
+@keyframes cover {
+  0%, 9%, 30%, 49%, 60%, 79%, 100% { opacity:1 }
+  15%, 22.5%, 65%, 72.5% { opacity:0 }
+  41%, 92% { opacity:.65 }
 }
 @keyframes phase { 0% {display:inline} 0.1%,100% {display:none} }
 @keyframes pulse { 0%,100% {opacity:.12} 40% {opacity:1} 72% {opacity:.38} }
@@ -112,7 +120,7 @@ for i=0,frames-1 do
 end
 -- One foreground per theme, shared by all 1,000 frames. Start with the
 -- full-brightness gradient; the glint animation sets its position and opacity.
-local overlay = {}
+local overlay = { '<g class="weather">' }
 require("cloud_svg")(overlay, "wisps", nil, 1014, 180, panels)
 print(table.concat(overlay, "\n"))
-print("</svg>")
+print("</g></svg>")
